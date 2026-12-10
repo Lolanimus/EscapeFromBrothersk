@@ -1,6 +1,6 @@
 extends Control
 
-@export_file("*.tscn") var game_scene_path := "res://scenes/main.tscn"
+@export_file("*.tscn") var game_scene_path := "res://scenes/level_1.tscn"
 
 @onready var play_button: Button = %PlayButton
 

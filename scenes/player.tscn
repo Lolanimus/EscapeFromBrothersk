@@ -1,0 +1,235 @@
+[gd_scene format=3 uid="uid://bplayerscene01"]
+
+[ext_resource type="Script" uid="uid://cemw8vvjrosgw" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Texture2D" uid="uid://bqp4k3ukpvkrn" path="res://assets/sprites/main character/Player.png" id="2_0wfyh"]
+[ext_resource type="Script" uid="uid://co1488y3pp81e" path="res://scripts/player_camera.gd" id="4_camera"]
+[ext_resource type="Texture2D" uid="uid://dlqqwk5hnu0db" path="res://assets/sprites/main character/walking/1.png" id="7_walk_1"]
+[ext_resource type="Texture2D" uid="uid://cvkqde6to8ets" path="res://assets/sprites/main character/walking/2.png" id="8_walk_2"]
+[ext_resource type="Texture2D" uid="uid://bontarhs63b5p" path="res://assets/sprites/main character/walking/3.png" id="9_walk_3"]
+[ext_resource type="Texture2D" uid="uid://l4w1m4jqwtmd" path="res://assets/sprites/main character/walking/walkingAway/walkingAway1.png" id="10_walk_up_1"]
+[ext_resource type="Texture2D" uid="uid://b4pobc2pxt6lp" path="res://assets/sprites/main character/walking/walkingAway/walkingAway2.png" id="11_walk_up_2"]
+[ext_resource type="Texture2D" uid="uid://bspqe8q0kfg2s" path="res://assets/sprites/main character/walking/walkingAway/walkingAway3.png" id="12_walk_up_3"]
+[ext_resource type="Texture2D" uid="uid://d2i5cgnbfgi6q" path="res://assets/sprites/main character/attack/pistol1.png" id="14_pistol_side_1"]
+[ext_resource type="Texture2D" uid="uid://dki2jk7s72rdt" path="res://assets/sprites/main character/attack/pistol2.png" id="15_pistol_side_2"]
+[ext_resource type="Texture2D" uid="uid://c24jcq5070181" path="res://assets/sprites/main character/attack/backsideAttack/backpistol1.png" id="16_pistol_up_1"]
+[ext_resource type="Texture2D" uid="uid://be0crww7xo8j1" path="res://assets/sprites/main character/attack/backsideAttack/backpistol2.png" id="17_pistol_up_2"]
+[ext_resource type="Texture2D" uid="uid://rcu23fxywhgt" path="res://assets/sprites/main character/attack/1.png" id="18_fists_side"]
+[ext_resource type="Texture2D" uid="uid://cpdxqm4gu5vti" path="res://assets/sprites/main character/attack/backsideAttack/backpunch1.png" id="19_fists_up"]
+[ext_resource type="Texture2D" uid="uid://ds67nlnbcrq4" path="res://assets/sprites/main character/attack/2.png" id="26_punch_side_2"]
+[ext_resource type="Texture2D" uid="uid://cugji03v5kofa" path="res://assets/sprites/main character/attack/3.png" id="27_punch_side_3"]
+[ext_resource type="Texture2D" uid="uid://c3nbyi3efcf12" path="res://assets/sprites/main character/attack/backsideAttack/backpunch2.png" id="28_punch_up_2"]
+[ext_resource type="Texture2D" uid="uid://cn8it4ha0ynab" path="res://assets/sprites/main character/attack/backsideAttack/backpunch3.png" id="29_punch_up_3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_player"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_pistol_side_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_pistol_side_2")
+}],
+"loop": 0,
+"name": &"fire_pistol_side",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_pistol_up_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_pistol_up_2")
+}],
+"loop": 0,
+"name": &"fire_pistol_up",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_0wfyh")
+}],
+"loop": 0,
+"name": &"idle_down",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_fists_side")
+}],
+"loop": 0,
+"name": &"idle_fists_side",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_fists_up")
+}],
+"loop": 0,
+"name": &"idle_fists_up",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_pistol_side_2")
+}],
+"loop": 0,
+"name": &"idle_pistol_side",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_pistol_up_1")
+}],
+"loop": 0,
+"name": &"idle_pistol_up",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_fists_side")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_punch_side_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_punch_side_3")
+}],
+"loop": 0,
+"name": &"punch_side",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_fists_up")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_punch_up_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_punch_up_3")
+}],
+"loop": 0,
+"name": &"punch_up",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_0wfyh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_0wfyh")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_walk_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_walk_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_walk_3")
+}],
+"loop": 1,
+"name": &"walk_side",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_walk_up_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_walk_up_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_walk_up_3")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_go7yb"]
+size = Vector2(37, 73)
+
+[node name="Player" type="CharacterBody2D" unique_id=944918534]
+position = Vector2(576, 324)
+collision_layer = 2
+collision_mask = 9
+safe_margin = 0.001
+script = ExtResource("1_player")
+
+[node name="skin" type="AnimatedSprite2D" parent="." unique_id=427514678]
+texture_filter = 1
+position = Vector2(0, -1)
+scale = Vector2(0.075, 0.075)
+sprite_frames = SubResource("SpriteFrames_player")
+animation = &"idle_fists_side"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=934395980]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_go7yb")
+
+[node name="AimPivot" type="Node2D" parent="." unique_id=16232784]
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=128458243]
+position = Vector2(-21, -13)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1666563782]
+script = ExtResource("4_camera")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=92917960]
+
+[node name="StatsLabel" type="Label" parent="CanvasLayer" unique_id=834611085]
+offset_left = 2.0
+offset_top = 493.0
+offset_right = 207.0
+offset_bottom = 648.0
+
+[node name="MotivationBar" type="ProgressBar" parent="CanvasLayer" unique_id=1778046884]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 236.0
+offset_bottom = 40.0
+mouse_filter = 2
+value = 100.0
+
+[node name="ChokeLabel" type="Label" parent="CanvasLayer" unique_id=540059954]
+visible = false
+offset_left = 420.0
+offset_top = 510.0
+offset_right = 732.0
+offset_bottom = 536.0
+text = "CHOKING — hold left click"
+horizontal_alignment = 1
+
+[node name="ChokeProgress" type="ProgressBar" parent="CanvasLayer" unique_id=1337386729]
+visible = false
+offset_left = 436.0
+offset_top = 540.0
+offset_right = 716.0
+offset_bottom = 564.0
+mouse_filter = 2
+max_value = 3.0
+
+[node name="DeathNotice" type="Label" parent="CanvasLayer" unique_id=842220808]
+visible = false
+offset_left = 400.0
+offset_top = 260.0
+offset_right = 752.0
+offset_bottom = 340.0
+theme_override_font_sizes/font_size = 42
+text = "YOU DIED"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="CanvasLayer" unique_id=1201273970]
+visible = false
+offset_left = 466.0
+offset_top = 352.0
+offset_right = 686.0
+offset_bottom = 404.0
+theme_override_font_sizes/font_size = 22
+text = "Restart level"

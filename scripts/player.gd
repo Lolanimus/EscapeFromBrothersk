@@ -582,10 +582,19 @@ func _update_skin_frame_offset() -> void:
 
 # Called by enemy bullets when they hit the player.
 func take_police_projectile_hit() -> void:
+	_lose_motivation(25)
+
+
+# A police katana swing kills outright.
+func take_police_katana_hit() -> void:
+	_lose_motivation(MAX_MOTIVATION)
+
+
+func _lose_motivation(amount: int) -> void:
 	if is_dead:
 		return
 	_cancel_choke(true)
-	motivation = maxi(motivation - 25, 0)
+	motivation = maxi(motivation - amount, 0)
 	if motivation == 0:
 		is_dead = true
 		velocity = Vector2.ZERO

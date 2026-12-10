@@ -26,8 +26,8 @@ func _run_tests() -> void:
 	await process_frame
 	await process_frame
 	_expect(
-		current_scene != null and current_scene.scene_file_path == "res://scenes/main.tscn",
-		"play button opens the gameplay scene"
+		current_scene != null and current_scene.scene_file_path == "res://scenes/level_1.tscn",
+		"play button opens level 1"
 	)
 
 	if _failures == 0:
