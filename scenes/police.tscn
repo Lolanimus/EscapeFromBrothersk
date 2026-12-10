@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bpolicescene01"]
+
+[ext_resource type="Script" uid="uid://b32oapm3pxhbs" path="res://scripts/enemy.gd" id="3_enemy"]
+[ext_resource type="Texture2D" uid="uid://dmtirfdj3n0d5" path="res://assets/sprites/weapon/Pistol.png" id="13_pistol_pickup"]
+[ext_resource type="Script" uid="uid://bkb4xi3qvdxdc" path="res://scenes/vision.gd" id="20_gqmmt"]
+[ext_resource type="Script" uid="uid://caqtx4k3wooul" path="res://scripts/enemy_gun.gd" id="22_jscy8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2urpc"]
+size = Vector2(42, 48)
+
+[node name="Police" type="CharacterBody2D" unique_id=1032443518 groups=["police"]]
+collision_layer = 2
+collision_mask = 9
+script = ExtResource("3_enemy")
+stop_distance = 40.0
+
+[node name="PoliceVisual" type="Polygon2D" parent="." unique_id=703063553]
+color = Color(0.85, 0.12, 0.2, 1)
+polygon = PackedVector2Array(-12, -18, 12, -18, 18, -10, 18, 10, 12, 18, -12, 18, -18, 10, -18, -10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=907117504]
+position = Vector2(-2, 3)
+shape = SubResource("RectangleShape2D_2urpc")
+debug_color = Color(0.9014307, 0, 0.21367055, 0.41960785)
+
+[node name="RecoveryWarning" type="Label" parent="." unique_id=250530024]
+visible = false
+offset_left = -46.0
+offset_top = -48.0
+offset_right = 70.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(1, 0.72, 0.2, 1)
+theme_override_font_sizes/font_size = 14
+text = "RECOVERING!"
+
+[node name="Vision" type="Node2D" parent="." unique_id=1183385143]
+position = Vector2(-6, 2)
+script = ExtResource("20_gqmmt")
+
+[node name="Gun" type="Node2D" parent="." unique_id=1323120871]
+script = ExtResource("22_jscy8")
+
+[node name="Sprite" type="Sprite2D" parent="Gun" unique_id=403238186]
+texture_filter = 1
+position = Vector2(22, 0)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("13_pistol_pickup")

@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://blevelonescene1"]
+
+[ext_resource type="Script" path="res://scripts/warehouse_level.gd" id="1_level"]
+[ext_resource type="PackedScene" uid="uid://bplayerscene01" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="Script" uid="uid://cqhyo1cljy0et" path="res://scripts/weapon_pickup.gd" id="3_pickup"]
+[ext_resource type="Texture2D" path="res://assets/sprites/weapon/Katana.png" id="4_katana"]
+
+[node name="Level1" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -20
+offset_right = 1710.0
+offset_bottom = 860.0
+mouse_filter = 2
+color = Color(0.035, 0.047, 0.075, 1)
+metadata/_edit_lock_ = true
+
+[node name="Title" type="Label" parent="."]
+offset_left = 100.0
+offset_top = 330.0
+offset_right = 420.0
+offset_bottom = 360.0
+theme_override_colors/font_color = Color(0.82, 0.87, 0.96, 1)
+theme_override_font_sizes/font_size = 24
+text = "LEVEL 1 — WAREHOUSE"
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(175, 500)
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Katana" type="Area2D" parent="Pickups" groups=["weapon_pickups"]]
+position = Vector2(150, 790)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("3_pickup")
+weapon_type = &"katana"
+
+[node name="Visual" type="Sprite2D" parent="Pickups/Katana"]
+texture_filter = 1
+scale = Vector2(0.075, 0.075)
+texture = ExtResource("4_katana")
+
+[node name="Enemies" type="Node2D" parent="."]
