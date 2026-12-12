@@ -25,6 +25,7 @@ var _exit_gate: StaticBody2D
 var _exit_status: Label
 var _transition_pending := false
 var _restart_pending := false
+var _entry_player_state: Dictionary = {}
 
 var _world := Node2D.new()
 var _navigation_graph := AStar2D.new()
@@ -106,6 +107,11 @@ func _ready() -> void:
 
 	var player := get_node("Player") as CharacterBody2D
 	player.position = _player_spawn()
+	var run_state := get_node("/root/RunState")
+	var incoming_state: Dictionary = run_state.call("take_incoming_state")
+	if not incoming_state.is_empty():
+		run_state.call("apply_player", player as Player, incoming_state)
+	_entry_player_state = run_state.call("capture_player", player as Player)
 	_add_wall("ExitGate", _exit_gate_rect())
 	_exit_gate = _world.get_node("ExitGate")
 	_exit_status = Label.new()
@@ -160,7 +166,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		if event.keycode == KEY_BACKSPACE and event.pressed and not event.is_echo():
 			get_viewport().set_input_as_handled()
-			_restart_level()
+			restart_level()
 			return
 
 	if not level_complete or _transition_pending or next_level_scene == null:
@@ -172,11 +178,12 @@ func _input(event: InputEvent) -> void:
 		call_deferred("_load_next_level")
 
 
-func _restart_level() -> void:
+func restart_level() -> void:
 	if _restart_pending:
 		return
 
 	_restart_pending = true
+	get_node("/root/RunState").call("set_incoming_state", _entry_player_state)
 
 	var result := get_tree().reload_current_scene()
 
@@ -186,6 +193,8 @@ func _restart_level() -> void:
 
 
 func _load_next_level() -> void:
+	var run_state := get_node("/root/RunState")
+	run_state.call("set_incoming_state", run_state.call("capture_player", get_node("Player") as Player))
 	var result := get_tree().change_scene_to_packed(next_level_scene)
 	if result != OK:
 		_transition_pending = false

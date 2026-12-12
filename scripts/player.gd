@@ -78,6 +78,26 @@ var _katana_vfx_bounds: Dictionary[StringName, Rect2] = {}
 const MAX_MAGAZINES_PER_WEAPON := 4
 
 
+func restore_run_state(state: Dictionary) -> void:
+	carried_ranged_weapon = StringName(state.get("carried_ranged_weapon", &""))
+	carried_melee_weapon = StringName(state.get("carried_melee_weapon", &""))
+	active_weapon = StringName(state.get("active_weapon", &"fists"))
+	pistol_magazines = int(state.get("pistol_magazines", 0))
+	shotgun_magazines = int(state.get("shotgun_magazines", 0))
+	ak47_magazines = int(state.get("ak47_magazines", 0))
+	motivation = int(state.get("motivation", MAX_MOTIVATION))
+	if carried_ranged_weapon != &"":
+		_set_loaded_rounds(carried_ranged_weapon, int(state.get("loaded_rounds", RangedWeapon.capacity(carried_ranged_weapon))))
+	if active_weapon not in [&"fists", &"katana", &"pistol", &"shotgun", &"ak47"]:
+		active_weapon = &"fists"
+	if active_weapon == &"katana" and carried_melee_weapon != &"katana":
+		active_weapon = &"fists"
+	if active_weapon in [&"pistol", &"shotgun", &"ak47"] and active_weapon != carried_ranged_weapon:
+		active_weapon = &"fists"
+	_update_held_gun()
+	_update_movement_animation(Vector2.ZERO)
+
+
 @onready var aim_pivot: Node2D = $AimPivot
 @onready var muzzle: Marker2D = $Muzzle
 @onready var skin: AnimatedSprite2D = $skin
@@ -371,6 +391,10 @@ func _fire_pistol() -> void:
 
 func get_loaded_rounds() -> int:
 	return _get_loaded_rounds_of(active_weapon)
+
+
+func get_carried_ranged_loaded_rounds() -> int:
+	return _get_loaded_rounds_of(carried_ranged_weapon)
 
 
 func _get_loaded_rounds_of(weapon_type: StringName) -> int:
@@ -741,4 +765,8 @@ func _restart_level() -> void:
 		return
 
 	$CanvasLayer/RestartButton.disabled = true
-	get_tree().call_deferred("reload_current_scene")
+	var level := get_tree().current_scene
+	if level != null and level.has_method("restart_level"):
+		level.call_deferred("restart_level")
+	else:
+		get_tree().call_deferred("reload_current_scene")

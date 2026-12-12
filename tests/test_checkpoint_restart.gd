@@ -275,8 +275,10 @@ func _observe(level: Node) -> Dictionary:
 	for door in _in_level(level, "automatic_doors"):
 		doors.append(door.is_open)
 	var stray_root_nodes: Array[String] = []
+	var run_state_service := root.get_node_or_null("RunState")
 	for child in root.get_children():
-		if child != level:
+		# RunState is an intentional persistent autoload; all gameplay leftovers remain failures.
+		if child != level and child != run_state_service:
 			stray_root_nodes.append(child.name)
 	return {
 		"player": {
