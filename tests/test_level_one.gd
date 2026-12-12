@@ -169,8 +169,8 @@ func _test_clearing_the_level_opens_exit_and_completes() -> void:
 	root.push_input(key)
 	for frame in range(4):
 		await process_frame
-	_expect(current_scene != level and current_scene.scene_file_path == "res://scenes/next_level.tscn",
-		"input after completion loads the next level")
+	_expect(current_scene != level and current_scene.scene_file_path == "res://scenes/level_2.tscn",
+		"input after completion loads Level 2")
 	await _free(current_scene)
 
 

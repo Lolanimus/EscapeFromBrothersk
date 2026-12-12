@@ -88,20 +88,20 @@ func _process(_delta: float) -> void:
 	$CanvasLayer/ChokeProgress.value = _choke_elapsed
 	$CanvasLayer/ChokeProgress.visible = _choke_elapsed > 0.0
 	$CanvasLayer/ChokeLabel.visible = _choke_elapsed > 0.0
-	stats_label.text = "motivation: %d/%d" % [motivation, MAX_MOTIVATION]
+	stats_label.text = "Active: " + String(active_weapon)
+	if active_weapon in [&"pistol", &"shotgun", &"ak47"]:
+		stats_label.text += "    Loaded: %d/%d" % [get_loaded_rounds(), RangedWeapon.capacity(active_weapon)]
+		if get_loaded_rounds() == 0:
+			stats_label.text += " EMPTY"
+	stats_label.text += "\nmotivation: %d/%d" % [motivation, MAX_MOTIVATION]
 	# Retained magazines are counted against the same per-type limit for all three guns.
 	stats_label.text += "\nPistol magazines: %d/%d" % [pistol_magazines, MAX_MAGAZINES_PER_WEAPON]
 	stats_label.text += "\nShotgun magazines: %d/%d" % [shotgun_magazines, MAX_MAGAZINES_PER_WEAPON]
 	stats_label.text += "\nAK-47 magazines: %d/%d" % [ak47_magazines, MAX_MAGAZINES_PER_WEAPON]
-	stats_label.text += "\nActive: " + String(active_weapon)
 	stats_label.text += "\n1  %s    2  %s" % [
 		String(_melee_weapon()).capitalize(),
 		String(carried_ranged_weapon).capitalize() if carried_ranged_weapon != &"" else "-",
 	]
-	if active_weapon in [&"pistol", &"shotgun", &"ak47"]:
-		stats_label.text += "\nLoaded: %d/%d" % [get_loaded_rounds(), RangedWeapon.capacity(active_weapon)]
-		if get_loaded_rounds() == 0:
-			stats_label.text += " EMPTY"
 
 
 func _ready() -> void:
@@ -151,6 +151,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		_acquire_nearest_weapon()
 		_collect_nearest_magazine()
+		_use_nearby_medkit()
 	if Input.is_action_just_pressed("throw_weapon"):
 		_throw_active_weapon()
 	if Input.is_action_just_pressed("switch_weapon"):
@@ -321,6 +322,17 @@ func _collect_duplicate_magazine(pickup: Node2D) -> void:
 	pickup.set("loaded_rounds", 0)
 	_show_pickup_feedback("Magazine collected!")
 	Feedback.play_cue(self, &"magazine_pickup", global_position)
+
+
+func _use_nearby_medkit() -> void:
+	if motivation >= MAX_MOTIVATION:
+		return
+	for kit: Node2D in get_tree().get_nodes_in_group("medkits"):
+		if global_position.distance_to(kit.global_position) <= interaction_distance:
+			motivation = MAX_MOTIVATION
+			kit.queue_free()
+			_show_pickup_feedback("Health fully restored!")
+			return
 
 
 func _collect_nearest_magazine() -> void:
@@ -619,11 +631,14 @@ func on_enemy_killed() -> void:
 func _reload_active_weapon() -> void:
 	if active_weapon not in [&"pistol", &"shotgun", &"ak47"]:
 		return
+	var capacity := RangedWeapon.capacity(active_weapon)
+	if get_loaded_rounds() >= capacity:
+		return
 	var retained := _get_reserve_magazines(active_weapon)
 	if retained <= 0:
 		return
 	_set_reserve_magazines(active_weapon, retained - 1)
-	_set_loaded_rounds(active_weapon, RangedWeapon.capacity(active_weapon))
+	_set_loaded_rounds(active_weapon, capacity)
 	Feedback.play_cue(self, &"reload", global_position)
 
 

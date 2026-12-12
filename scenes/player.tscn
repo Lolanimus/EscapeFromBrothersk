@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bplayerscene01"]
+[gd_scene format=3 uid="uid://c7ejb3rbl7vwu"]
 
 [ext_resource type="Script" uid="uid://cemw8vvjrosgw" path="res://scripts/player.gd" id="1_player"]
 [ext_resource type="Texture2D" uid="uid://bqp4k3ukpvkrn" path="res://assets/sprites/main character/Player.png" id="2_0wfyh"]
@@ -184,10 +184,16 @@ script = ExtResource("4_camera")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=92917960]
 
 [node name="StatsLabel" type="Label" parent="CanvasLayer" unique_id=834611085]
-offset_left = 2.0
-offset_top = 493.0
-offset_right = 207.0
-offset_bottom = 648.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -162.0
+offset_right = 376.0
+offset_bottom = -12.0
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+vertical_alignment = 2
 
 [node name="MotivationBar" type="ProgressBar" parent="CanvasLayer" unique_id=1778046884]
 offset_left = 16.0

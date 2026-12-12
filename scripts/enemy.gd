@@ -28,6 +28,7 @@ const Feedback := preload("res://scripts/feedback_audio.gd")
 		stop_distance = maxf(value, 0.0)
 
 @export_node_path("CharacterBody2D") var target_path: NodePath = ^"../../Player"
+@export var death_pickup: PackedScene
 @export_range(0.0, 5000.0, 1.0) var gunfire_hearing_radius: float = 800.0
 
 # whenever the variable is @onready,
@@ -255,6 +256,12 @@ func _is_player_inside_cone() -> bool:
 
 
 func _drop_weapon() -> void:
+	if death_pickup != null:
+		var pickup := death_pickup.instantiate() as Node2D
+		pickup.position = position
+		pickup.add_to_group("police_drops")
+		get_parent().add_child.call_deferred(pickup)
+		return
 	if gun == null:
 		return
 	var dropped_weapon := ThrownWeaponScript.new()

@@ -32,13 +32,13 @@ func _physics_process(delta: float) -> void:
 		var hit := get_world_2d().direct_space_state.intersect_ray(query)
 		while not hit.is_empty():
 			var body := hit["collider"] as Node2D
-			if not body.is_in_group("police") and (body is Player or body is StaticBody2D):
+			if not body.is_in_group("police") and (body is Player or body is StaticBody2D or body is TileMapLayer):
 				global_position = hit["position"]
 				_on_body_entered(body)
 				return
 			# Friendly bodies do not stop this projectile's swept path.
 			var excluded := query.exclude
-			excluded.append((body as CollisionObject2D).get_rid())
+			excluded.append(hit["rid"])
 			query.exclude = excluded
 			hit = get_world_2d().direct_space_state.intersect_ray(query)
 	global_position = destination
@@ -58,5 +58,5 @@ func _on_body_entered(body: Node2D) -> void:
 				blast_hit.set("damaged_player", true)
 			body.call("take_police_projectile_hit")
 		queue_free()
-	elif body is StaticBody2D:
+	elif body is StaticBody2D or body is TileMapLayer:
 		queue_free()

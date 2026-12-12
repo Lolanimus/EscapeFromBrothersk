@@ -9,7 +9,55 @@ func _initialize() -> void:
 func run() -> void:
 	await check_fast_shot(false)
 	await check_fast_shot(true)
+	await check_level_two_first_shot()
+	await check_hallway_cover()
 	quit(failures)
+
+func check_hallway_cover() -> void:
+	var level := preload("res://scenes/level_2.tscn").instantiate()
+	root.add_child(level)
+	current_scene = level
+	var world := level.get_node("World") as Node2D
+	var player := level.get_node("Player") as Player
+	player.global_position = world.to_global(Vector2(800, 480))
+	var initial_motivation := player.motivation
+	await physics_frame
+	await physics_frame
+	var shot := preload("res://scenes/enemy_projectile.tscn").instantiate()
+	level.add_child(shot)
+	shot.global_position = world.to_global(Vector2(480, 480))
+	for frame in range(24):
+		await physics_frame
+	if player.motivation != initial_motivation or is_instance_valid(shot):
+		failures += 1
+		push_error("FAIL: Hallway B cover should stop the enemy shot before it reaches the player")
+	else:
+		print("PASS: Hallway B cover shields the player")
+	level.queue_free()
+	await process_frame
+
+func check_level_two_first_shot() -> void:
+	var level := preload("res://scenes/level_2.tscn").instantiate()
+	root.add_child(level)
+	current_scene = level
+	var player := level.get_node("Player") as Player
+	player.global_position = level.get_node("SupplyTable").global_position + Vector2(0, 70)
+	await press("interact")
+	var motion := InputEventMouseMotion.new()
+	motion.position = player.get_global_transform_with_canvas().origin + Vector2(200, 0)
+	Input.parse_input_event(motion)
+	await process_frame
+	await press("shoot")
+	var fired := not get_nodes_in_group("player_projectiles").is_empty()
+	for frame in range(20):
+		await physics_frame
+	if not fired or not get_nodes_in_group("player_projectiles").is_empty():
+		failures += 1
+		push_error("FAIL: first Level 2 shot should fire and stop at the tiled wall")
+	else:
+		print("PASS: first Level 2 shot stops at the tiled wall")
+	level.queue_free()
+	await process_frame
 
 func check_fast_shot(police: bool) -> void:
 	var level := GameplayScene.instantiate()

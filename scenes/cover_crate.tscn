@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/Modern Russian TileSet2.png" id="1_sheet"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crate"]
+size = Vector2(96, 96)
+
+[node name="CoverCrate" type="StaticBody2D"]
+
+[node name="Crate" type="Sprite2D" parent="."]
+texture = ExtResource("1_sheet")
+scale = Vector2(1.5, 1.5)
+region_enabled = true
+region_rect = Rect2(1094, 569, 64, 64)
+region_filter_clip_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_crate")
