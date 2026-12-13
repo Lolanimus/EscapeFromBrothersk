@@ -77,6 +77,10 @@ var _katana_vfx_bounds: Dictionary[StringName, Rect2] = {}
 
 const MAX_MAGAZINES_PER_WEAPON := 4
 
+## Typing this cheat code during a level kills every policeman in it.
+const KILL_ALL_CHEAT := "qwer"
+var _cheat_input := ""
+
 
 func restore_run_state(state: Dictionary) -> void:
 	carried_ranged_weapon = StringName(state.get("carried_ranged_weapon", &""))
@@ -141,6 +145,8 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.is_echo():
+		_track_cheat_input(event as InputEventKey)
 	if is_dead or event is not InputEventMouseMotion:
 		return
 
@@ -157,6 +163,18 @@ func _input(event: InputEvent) -> void:
 		_last_side_faces_right = cursor_direction.x > 0.0
 	if velocity.is_zero_approx() and not _attack_animation_playing:
 		_show_stationary_pose()
+
+
+func _track_cheat_input(event: InputEventKey) -> void:
+	if event.unicode == 0:
+		return
+	_cheat_input = (_cheat_input + char(event.unicode).to_lower()).right(KILL_ALL_CHEAT.length())
+	if _cheat_input != KILL_ALL_CHEAT:
+		return
+	_cheat_input = ""
+	for policeman in get_tree().get_nodes_in_group("police"):
+		if get_parent().is_ancestor_of(policeman):
+			(policeman as Enemy).kill_permanently()
 
 
 func _physics_process(delta: float) -> void:
