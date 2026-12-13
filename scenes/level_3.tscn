@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scripts/weapon_pickup.gd" id="3_pickup"]
 [ext_resource type="Texture2D" path="res://assets/sprites/weapon/shotgun.png" id="4_shotgun"]
 [ext_resource type="PackedScene" path="res://scenes/ShotgunMagazine.tscn" id="5_magazine"]
+[ext_resource type="PackedScene" path="res://scenes/medkit.tscn" id="6_medkit"]
 
 [node name="Level3" type="Node2D"]
 script = ExtResource("1_level")
@@ -47,5 +48,19 @@ position = Vector2(300, 500)
 
 [node name="ShotgunMagazine2" parent="Pickups" instance=ExtResource("5_magazine")]
 position = Vector2(820, 680)
+
+[node name="Medkits" type="Node2D" parent="."]
+
+[node name="TicketHall" parent="Medkits" instance=ExtResource("6_medkit")]
+position = Vector2(440, 670)
+
+[node name="VehicleRamp" parent="Medkits" instance=ExtResource("6_medkit")]
+position = Vector2(1110, 670)
+
+[node name="Customs" parent="Medkits" instance=ExtResource("6_medkit")]
+position = Vector2(1110, 210)
+
+[node name="Dockside" parent="Medkits" instance=ExtResource("6_medkit")]
+position = Vector2(1460, 300)
 
 [node name="Enemies" type="Node2D" parent="."]

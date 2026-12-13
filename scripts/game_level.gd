@@ -14,6 +14,14 @@ const POLICE_SCENE := preload("res://scenes/police.tscn")
 const Feedback := preload("res://scripts/feedback_audio.gd")
 const FLOOR_COLOR := Color(0.16, 0.19, 0.24, 1.0)
 const WALL_COLOR := Color(0.42, 0.46, 0.52, 1.0)
+## Level 2's tile sheet; the tile origins below match assets/tilesets/level_2.tres.
+const TILE_SHEET := preload("res://assets/tilesets/Modern Russian TileSet2.png")
+const TILE_SIZE := Vector2i(32, 32)
+const CONCRETE_TILE := Vector2i(109, 68)
+const LIGHT_CONCRETE_TILE := Vector2i(34, 66)
+const LIGHT_FLOOR_TILE := Vector2i(25, 137)
+const DARK_FLOOR_TILE := Vector2i(333, 59)
+const WALL_TILE := Vector2i(550, 58)
 const AREA_POINT_ID_OFFSET := 0
 const DOOR_POINT_ID_OFFSET := 100
 
@@ -30,6 +38,7 @@ var _entry_player_state: Dictionary = {}
 var _world := Node2D.new()
 var _navigation_graph := AStar2D.new()
 var _area_node_ids: Dictionary = {}
+var _tile_textures: Dictionary = {}
 
 
 # --- Layout data, overridden by each level ---------------------------------
@@ -97,6 +106,14 @@ func _floor_texture(_area_id: StringName) -> Texture2D:
 ## null for the flat WALL_COLOR.
 func _wall_texture() -> Texture2D:
 	return null
+
+
+## Cuts one tile out of TILE_SHEET so it can repeat on its own.
+func _tile_texture(tile_origin: Vector2i) -> Texture2D:
+	if not _tile_textures.has(tile_origin):
+		var tile := TILE_SHEET.get_image().get_region(Rect2i(tile_origin, TILE_SIZE))
+		_tile_textures[tile_origin] = ImageTexture.create_from_image(tile)
+	return _tile_textures[tile_origin]
 
 
 # --- Level construction ------------------------------------------------------

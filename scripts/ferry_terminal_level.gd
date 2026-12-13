@@ -14,6 +14,15 @@ const AREA_RECTS: Dictionary = {
 	&"dockside_exit": Rect2(1160, 250, 440, 470),
 }
 
+## The terminal halls are tiled, the vehicle ramp and dockside concrete.
+const FLOOR_TILES: Dictionary = {
+	&"arrival_concourse": LIGHT_FLOOR_TILE,
+	&"ticket_hall": DARK_FLOOR_TILE,
+	&"vehicle_ramp": CONCRETE_TILE,
+	&"customs": LIGHT_FLOOR_TILE,
+	&"dockside_exit": LIGHT_CONCRETE_TILE,
+}
+
 const DOORS: Array[Dictionary] = [
 	{"position": Vector2(380, 510), "rotation": 0.0, "connects": [&"arrival_concourse", &"ticket_hall"]},
 	{"position": Vector2(780, 600), "rotation": 0.0, "connects": [&"ticket_hall", &"vehicle_ramp"]},
@@ -110,3 +119,11 @@ func _exit_threshold() -> Rect2:
 
 func _exit_status_position() -> Vector2:
 	return Vector2(1420, 660)
+
+
+func _floor_texture(area_id: StringName) -> Texture2D:
+	return _tile_texture(FLOOR_TILES[area_id])
+
+
+func _wall_texture() -> Texture2D:
+	return _tile_texture(WALL_TILE)

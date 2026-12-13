@@ -73,10 +73,47 @@ func _run() -> void:
 				"a Level 3 police death creates only a shotgun bonus drop and preserves the two placed magazines")
 		level.queue_free()
 		await process_frame
+	await _test_medkits_heal_in_each_guarded_area()
 	await _test_exit_requires_permanent_deaths()
 	await _test_layout_contract_and_routes()
 	await _test_outer_boundary_and_dark_space()
 	quit(_failures)
+
+
+func _test_medkits_heal_in_each_guarded_area() -> void:
+	var level := (load(LevelThreePath) as PackedScene).instantiate() as GameLevel
+	root.add_child(level)
+	current_scene = level
+	await process_frame
+	var player := level.get_node("Player") as Player
+	for policeman in get_nodes_in_group("police"):
+		if level.is_ancestor_of(policeman):
+			(policeman as Enemy).process_mode = Node.PROCESS_MODE_DISABLED
+	var kits := get_nodes_in_group("medkits").filter(func(node: Node) -> bool: return level.is_ancestor_of(node))
+	var kit_areas: Array[StringName] = []
+	for kit: Node2D in kits:
+		kit_areas.append(level.get_area_id_at(kit.global_position))
+	kit_areas.sort()
+	_expect(kit_areas == [&"customs", &"dockside_exit", &"ticket_hall", &"vehicle_ramp"],
+		"Level 3 places one medkit in each guarded area (%s)" % [kit_areas])
+	var all_heal_once := true
+	for kit: Node2D in kits:
+		player.global_position = kit.global_position
+		player.motivation = 40
+		await _interact()
+		all_heal_once = all_heal_once and player.motivation == Player.MAX_MOTIVATION and not is_instance_valid(kit)
+	_expect(all_heal_once, "each Level 3 medkit restores full motivation and is used up")
+	level.queue_free()
+	await process_frame
+
+
+func _interact() -> void:
+	await physics_frame
+	Input.action_press("interact")
+	await physics_frame
+	await physics_frame
+	Input.action_release("interact")
+	await process_frame
 
 
 func _test_exit_requires_permanent_deaths() -> void:

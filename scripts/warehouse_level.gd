@@ -11,21 +11,13 @@ extends GameLevel
 
 const EXIT_THRESHOLD := Rect2(1700, 450, 100, 100)
 
-## Level 2's tile sheet; the tile origins below match assets/tilesets/level_2.tres.
-const TILE_SHEET := preload("res://assets/tilesets/Modern Russian TileSet2.png")
-const TILE_SIZE := Vector2i(32, 32)
-const CONCRETE_TILE := Vector2i(109, 68)
-const LIGHT_CONCRETE_TILE := Vector2i(34, 66)
-const OFFICE_TILE := Vector2i(25, 137)
-const WALL_TILE := Vector2i(550, 58)
-
 ## Outdoor areas are dark concrete, the buildings light concrete, the office tiled.
 const FLOOR_TILES: Dictionary = {
 	&"start_alley": CONCRETE_TILE,
 	&"storeroom": LIGHT_CONCRETE_TILE,
 	&"loading_yard": CONCRETE_TILE,
 	&"warehouse": LIGHT_CONCRETE_TILE,
-	&"office": OFFICE_TILE,
+	&"office": LIGHT_FLOOR_TILE,
 	&"back_lot": CONCRETE_TILE,
 }
 
@@ -92,8 +84,6 @@ const POLICE_POSTS: Array[Dictionary] = [
 	{"name": "BackLotPolice2", "position": Vector2(1600.0, 660.0), "weapon": "katana", "facing": -90.0},
 ]
 
-var _tile_textures: Dictionary = {}
-
 
 func _world_name() -> String:
 	return "Warehouse"
@@ -137,11 +127,3 @@ func _floor_texture(area_id: StringName) -> Texture2D:
 
 func _wall_texture() -> Texture2D:
 	return _tile_texture(WALL_TILE)
-
-
-## Cuts one tile out of the sheet so it can repeat on its own.
-func _tile_texture(tile_origin: Vector2i) -> Texture2D:
-	if not _tile_textures.has(tile_origin):
-		var tile := TILE_SHEET.get_image().get_region(Rect2i(tile_origin, TILE_SIZE))
-		_tile_textures[tile_origin] = ImageTexture.create_from_image(tile)
-	return _tile_textures[tile_origin]
