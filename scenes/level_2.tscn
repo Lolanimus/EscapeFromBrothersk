@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://scripts/level_2_guards.gd" id="10_guards"]
 [ext_resource type="Script" path="res://scripts/level_2_exit.gd" id="11_exit"]
 [ext_resource type="PackedScene" path="res://scenes/medkit.tscn" id="12_medkit"]
+[ext_resource type="Script" path="res://scripts/level_2.gd" id="13_level"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_table"]
 size = Vector2(144, 64)
@@ -86,6 +87,7 @@ size = Vector2(87, 115)
 size = Vector2(87, 115)
 
 [node name="Level2" type="Node2D" unique_id=935289292]
+script = ExtResource("13_level")
 
 [node name="World" type="Node2D" parent="." unique_id=207492862]
 scale = Vector2(0.875, 0.875)

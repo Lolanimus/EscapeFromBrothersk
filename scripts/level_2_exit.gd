@@ -17,4 +17,5 @@ func _physics_process(_delta: float) -> void:
 	var crossing := player.global_position.x >= door.global_position.x
 	if not player.is_dead and crossing and absf(player.global_position.y - global_position.y) < 56.0:
 		set_physics_process(false)
+		owner.carry_player_state()
 		get_tree().change_scene_to_file.call_deferred("res://scenes/next_level.tscn")

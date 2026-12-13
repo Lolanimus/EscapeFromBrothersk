@@ -10,6 +10,7 @@ func _ready() -> void:
 
 
 func _on_play_button_pressed() -> void:
+	get_node("/root/RunState").call("clear_incoming_state")
 	get_tree().change_scene_to_file(game_scene_path)
 
 

@@ -18,6 +18,10 @@ config/name="Escape from Brothersk"
 run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.7")
 
+[autoload]
+
+RunState="*res://scripts/run_state.gd"
+
 [display]
 
 window/size/window_width_override=1152
