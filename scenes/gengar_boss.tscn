@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://b6nqhb0u15sva"]
+
+[ext_resource type="Script" uid="uid://ds3cor56gan3d" path="res://scripts/gengar_boss.gd" id="1_kc8rm"]
+[ext_resource type="Texture2D" uid="uid://btykqogchsff2" path="res://assets/sprites/Policeman/Policeman_Gengar.png" id="2_dhk6i"]
+[ext_resource type="Script" uid="uid://caqtx4k3wooul" path="res://scripts/enemy_gun.gd" id="3_kc8rm"]
+[ext_resource type="Texture2D" uid="uid://dmtirfdj3n0d5" path="res://assets/sprites/weapon/Pistol.png" id="4_rfloj"]
+[ext_resource type="Script" uid="uid://bkb4xi3qvdxdc" path="res://scenes/vision.gd" id="5_rfloj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jpyye"]
+size = Vector2(80, 80)
+
+[node name="Gengar" type="CharacterBody2D" unique_id=1297783781]
+position = Vector2(500, 300)
+script = ExtResource("1_kc8rm")
+max_health = 15
+speed = 120.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1655300644]
+shape = SubResource("RectangleShape2D_jpyye")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=913144413]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2038081125]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_dhk6i")
+
+[node name="Gun" type="Node2D" parent="." unique_id=679991567]
+script = ExtResource("3_kc8rm")
+
+[node name="Sprite" type="Sprite2D" parent="Gun" unique_id=1839065848]
+texture_filter = 1
+position = Vector2(22, 0)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_rfloj")
+
+[node name="Vision" type="Node2D" parent="." unique_id=425011428]
+position = Vector2(-6, 2)
+script = ExtResource("5_rfloj")
