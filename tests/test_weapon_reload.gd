@@ -29,6 +29,9 @@ func _test_pistol_reload_discards_partial_magazine_and_empty_fire_stops() -> voi
 	var pickup := level.get_node("PistolMagazine/Area2D") as MagazinePickup
 	player.global_position = pickup.global_position
 	await _press("interact")
+	await _press("reload")
+	_expect(player.pistol_bullet == 12 and player.pistol_magazines == 1,
+		"Reloading a full pistol preserves the spare magazine")
 	player.pistol_bullet = 5
 	await _press("reload")
 	await process_frame
@@ -66,6 +69,9 @@ func _test_shotgun_reload_discards_partial_magazine_and_empty_fire_stops() -> vo
 	var pickup := level.get_node("ShotgunMagazine/Area2D") as MagazinePickup
 	player.global_position = pickup.global_position
 	await _press("interact")
+	await _press("reload")
+	_expect(player.shotgun_bullet == 6 and player.shotgun_magazines == 1,
+		"Reloading a full shotgun preserves the spare magazine")
 	player.shotgun_bullet = 2
 	await _press("reload")
 	await process_frame
@@ -103,6 +109,9 @@ func _test_ak47_reload_discards_partial_magazine_and_empty_fire_stops() -> void:
 	var pickup := level.get_node("AK-47Magazine/Area2D") as MagazinePickup
 	player.global_position = pickup.global_position
 	await _press("interact")
+	await _press("reload")
+	_expect(player.ak47_bullet == 31 and player.ak47_magazines == 1,
+		"Reloading a full ak47 preserves the spare magazine")
 	player.ak47_bullet = 5
 	await _press("reload")
 	await process_frame

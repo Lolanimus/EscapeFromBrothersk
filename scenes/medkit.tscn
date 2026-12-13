@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/Modern Russian TileSet2.png" id="1_sheet"]
+
+[node name="Medkit" type="Sprite2D" groups=["medkits"]]
+texture = ExtResource("1_sheet")
+region_enabled = true
+region_rect = Rect2(348, 900, 42, 65)
+region_filter_clip_enabled = true

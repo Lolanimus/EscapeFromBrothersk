@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bpolicescene01"]
+[gd_scene format=3 uid="uid://dbo18prbl7vwu"]
 
 [ext_resource type="Script" uid="uid://b32oapm3pxhbs" path="res://scripts/enemy.gd" id="3_enemy"]
 [ext_resource type="Texture2D" uid="uid://dmtirfdj3n0d5" path="res://assets/sprites/weapon/Pistol.png" id="13_pistol_pickup"]

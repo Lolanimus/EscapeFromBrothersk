@@ -88,6 +88,17 @@ func _exit_status_position() -> Vector2:
 	return _exit_gate_rect().position
 
 
+## Texture tiled across an area's floor, or null for the flat FLOOR_COLOR.
+func _floor_texture(_area_id: StringName) -> Texture2D:
+	return null
+
+
+## Texture laid along every wall, its height spanning the wall's thickness, or
+## null for the flat WALL_COLOR.
+func _wall_texture() -> Texture2D:
+	return null
+
+
 # --- Level construction ------------------------------------------------------
 
 func _ready() -> void:
@@ -312,7 +323,12 @@ func _add_floor(area_id: StringName, area_rect: Rect2) -> void:
 		area_rect.end,
 		Vector2(area_rect.position.x, area_rect.end.y),
 	])
-	floor_node.color = FLOOR_COLOR
+	var texture := _floor_texture(area_id)
+	if texture:
+		floor_node.texture = texture
+		floor_node.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	else:
+		floor_node.color = FLOOR_COLOR
 	floor_node.z_index = -10
 	_world.add_child(floor_node)
 
@@ -343,7 +359,18 @@ func _add_wall(wall_name: String, wall_rect: Rect2) -> void:
 		half_size,
 		Vector2(-half_size.x, half_size.y),
 	])
-	visual.color = WALL_COLOR
+	var texture := _wall_texture()
+	if texture:
+		# Scale one tile across the wall's thickness; turn it for vertical walls.
+		var thickness := minf(wall_rect.size.x, wall_rect.size.y)
+		visual.texture = texture
+		visual.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+		visual.texture_scale = Vector2.ONE * texture.get_height() / thickness
+		visual.texture_offset = Vector2(0.0, thickness * 0.5)
+		if wall_rect.size.y > wall_rect.size.x:
+			visual.texture_rotation = PI / 2.0
+	else:
+		visual.color = WALL_COLOR
 	visual.z_index = -1
 	wall.add_child(visual)
 

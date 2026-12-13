@@ -1,0 +1,43 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/Modern Russian TileSet2.png" id="1_c8w2n"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q1gx3"]
+texture = ExtResource("1_c8w2n")
+margins = Vector2i(109, 68)
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5imgl"]
+texture = ExtResource("1_c8w2n")
+margins = Vector2i(34, 66)
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gp6fg"]
+texture = ExtResource("1_c8w2n")
+margins = Vector2i(25, 137)
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5me7x"]
+texture = ExtResource("1_c8w2n")
+margins = Vector2i(333, 59)
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vevjn"]
+texture = ExtResource("1_c8w2n")
+margins = Vector2i(550, 58)
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[resource]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_q1gx3")
+sources/1 = SubResource("TileSetAtlasSource_5imgl")
+sources/2 = SubResource("TileSetAtlasSource_gp6fg")
+sources/3 = SubResource("TileSetAtlasSource_5me7x")
+sources/4 = SubResource("TileSetAtlasSource_vevjn")
