@@ -1,7 +1,8 @@
 extends SceneTree
 
 ## The player's loadout, loaded rounds, magazines and motivation carry from
-## Level 1 into Level 2, and restarting Level 2 returns to that entry state.
+## Level 1 into Level 2 and on into Level 3, and restarting Level 2 returns to
+## that entry state.
 
 const LevelOneScene := preload("res://scenes/level_1.tscn")
 const Feedback := preload("res://scripts/feedback_audio.gd")
@@ -81,11 +82,25 @@ func _test_level_two_restart_returns_to_entry_state() -> void:
 
 
 func _test_level_two_exit_carries_state_onward() -> void:
-	current_scene.call("carry_player_state")
-	var state: Dictionary = root.get_node("RunState").call("take_incoming_state")
-	_expect(state.get("carried_ranged_weapon") == &"pistol" and state.get("loaded_rounds") == 5
-		and state.get("pistol_magazines") == 2 and state.get("motivation") == 68,
-		"leaving Level 2 hands the current loadout to the next level")
+	var level := current_scene
+	for guard in get_nodes_in_group("police"):
+		if level.is_ancestor_of(guard):
+			(guard as Enemy).set_physics_process(false)
+			(guard as Enemy).kill_permanently()
+	# Each kill restores motivation, so set it after clearing the level.
+	(level.get_node("Player") as Player).motivation = 68
+	await physics_frame
+	var player := level.get_node("Player") as Player
+	player.global_position = level.get_node("ExitThreshold").global_position
+	Input.action_press("move_right")
+	for tick in range(30):
+		await physics_frame
+		if current_scene != level:
+			break
+	Input.action_release("move_right")
+	await process_frame
+	_expect(current_scene.scene_file_path == "res://scenes/level_3.tscn", "leaving Level 2 loads Level 3")
+	_expect_loadout(current_scene.get_node("Player") as Player, "Level 3 starts with the loadout carried from Level 2")
 	current_scene.queue_free()
 	await process_frame
 

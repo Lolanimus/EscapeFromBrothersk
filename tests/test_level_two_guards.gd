@@ -79,8 +79,8 @@ func _initialize() -> void:
 	for tick in range(30):
 		await physics_frame
 	Input.action_release("move_right")
-	if current_scene == null or current_scene.scene_file_path != "res://scenes/next_level.tscn":
-		push_error("Walking through the open exit should complete Level 2")
+	if current_scene == null or current_scene.scene_file_path != "res://scenes/level_3.tscn":
+		push_error("Walking through the open exit should complete Level 2 and load Level 3")
 		quit(1)
 		return
 	print("PASS: guard spawns, magazine drops, pickup, exit lock and transition")
