@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://bpolicescene01" path="res://scenes/police.tscn" id="1_police"]
+[ext_resource type="Texture2D" path="res://assets/sprites/guards/guard_camo.png" id="2_skin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/weapon/ak47.png" id="3_ak47"]
+
+[node name="GuardCamo" instance=ExtResource("1_police")]
+
+[node name="PoliceVisual" parent="." index="0"]
+visible = false
+
+[node name="Sprite" parent="Gun" index="0"]
+texture = ExtResource("3_ak47")
+
+[node name="Skin" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-1, -4)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("2_skin")
