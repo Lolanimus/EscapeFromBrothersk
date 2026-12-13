@@ -1,13 +1,20 @@
 extends Node2D
 
 ## Level 2 is hand-built rather than a GameLevel, so it takes the run state
-## carried in from Level 1 itself and restarts from that entry state.
+## carried in from Level 1 itself, restarts from that entry state and adds the
+## FeedbackAudio node that gameplay sounds play through.
+
+const Feedback := preload("res://scripts/feedback_audio.gd")
 
 var _entry_player_state: Dictionary = {}
 var _restart_pending := false
 
 
 func _ready() -> void:
+	var feedback := Feedback.new()
+	feedback.name = Feedback.NODE_NAME
+	add_child(feedback)
+
 	var player := get_node("Player") as Player
 	var run_state := get_node("/root/RunState")
 	var incoming_state: Dictionary = run_state.call("take_incoming_state")

@@ -4,6 +4,7 @@ extends SceneTree
 ## Level 1 into Level 2, and restarting Level 2 returns to that entry state.
 
 const LevelOneScene := preload("res://scenes/level_1.tscn")
+const Feedback := preload("res://scripts/feedback_audio.gd")
 
 var _failures := 0
 
@@ -51,6 +52,19 @@ func _test_level_one_state_carries_into_level_two() -> void:
 		await process_frame
 	_expect(current_scene.scene_file_path == "res://scenes/level_2.tscn", "completing Level 1 loads Level 2")
 	_expect_loadout(current_scene.get_node("Player") as Player, "Level 2 starts with the loadout carried from Level 1")
+	await _test_level_two_plays_gameplay_sounds()
+
+
+func _test_level_two_plays_gameplay_sounds() -> void:
+	var feedback := current_scene.get_node_or_null(Feedback.NODE_NAME)
+	_expect(feedback != null, "Level 2 has a FeedbackAudio node for gameplay sounds")
+	if feedback == null:
+		return
+	var cues: Array[StringName] = []
+	feedback.cue_played.connect(func(cue: StringName, _at: Variant) -> void: cues.append(cue))
+	var player := current_scene.get_node("Player") as Player
+	Feedback.play_cue(player, &"pistol_fire", player.global_position)
+	_expect(cues == [&"pistol_fire"], "a cue played from inside Level 2 reaches its FeedbackAudio node")
 
 
 func _test_level_two_restart_returns_to_entry_state() -> void:
