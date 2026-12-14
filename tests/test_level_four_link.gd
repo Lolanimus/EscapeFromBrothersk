@@ -1,8 +1,8 @@
 extends SceneTree
 
 ## Level 3 leads into Level 4 with the player's loadout, Level 4 plays gameplay
-## sounds and restarts from its entry state, and Gengar counts as defeated
-## however he dies.
+## sounds and restarts from its entry state, Gengar counts as defeated however
+## he dies, and leaving through the exit shows the escape end screen.
 
 const LevelThreeScene := preload("res://scenes/level_3.tscn")
 const Feedback := preload("res://scripts/feedback_audio.gd")
@@ -21,6 +21,7 @@ func _run_tests() -> void:
 	await _test_level_four_plays_gameplay_sounds()
 	await _test_level_four_restart_returns_to_entry_state()
 	await _test_gengar_killed_any_way_unlocks_the_exit()
+	await _test_leaving_level_four_shows_the_end_screen()
 	if _failures == 0:
 		print("PASS: all level four link tests passed")
 	else:
@@ -96,7 +97,29 @@ func _test_gengar_killed_any_way_unlocks_the_exit() -> void:
 	(bosses[0] as GengarBoss).kill_permanently()
 	_expect(level.get("_boss_defeated") == true,
 		"Gengar killed without gunfire (katana, cheat) still unlocks the exit")
-	level.queue_free()
+
+
+func _test_leaving_level_four_shows_the_end_screen() -> void:
+	var level := current_scene
+	var player := level.get_node("Player") as Player
+	player.global_position = (level.get_node("ExitZone") as Node2D).global_position
+	for frame in range(10):
+		await physics_frame
+		if current_scene != level:
+			break
+	await process_frame
+	_expect(current_scene.scene_file_path == "res://scenes/end_screen.tscn",
+		"walking out of Level 4 after Gengar shows the end screen")
+	var title := current_scene.get_node("%Title") as Label
+	var message := current_scene.get_node("%Message") as Label
+	_expect(title.text == "YOU HAVE ESCAPED\nTHE PRISON" and message.text == "AND NOW YOU'RE FREE!!!",
+		"the end screen says the player escaped the prison and is free")
+
+	(current_scene.get_node("%MainMenuButton") as Button).pressed.emit()
+	await process_frame
+	await process_frame
+	_expect(current_scene.scene_file_path == "res://scenes/main_menu.tscn", "the end screen returns to the main menu")
+	current_scene.queue_free()
 	await process_frame
 
 

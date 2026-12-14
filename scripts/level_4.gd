@@ -2,7 +2,7 @@
 extends HandBuiltLevel
 ## Level 4 — KP-2 detention block.
 
-@export_file("*.tscn") var next_scene: String = "res://scenes/next_level.tscn"
+@export_file("*.tscn") var next_scene: String = "res://scenes/end_screen.tscn"
 @export var require_all_enemies_dead: bool = false
 
 @export_group("Entrance")
