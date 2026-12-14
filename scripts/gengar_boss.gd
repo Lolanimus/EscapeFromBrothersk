@@ -47,6 +47,14 @@ func take_player_projectile_hit() -> void:
 	health_changed.emit(current_health, max_health)
 
 	if current_health <= 0:
-		print("GENGAR DEFEATED!")
-		boss_defeated.emit()
 		kill_permanently()
+
+
+## Any death counts as defeating the boss, not only running out of health to
+## gunfire, so the exit unlocks after a katana kill too.
+func kill_permanently() -> void:
+	if life_state == &"dead":
+		return
+	super.kill_permanently()
+	print("GENGAR DEFEATED!")
+	boss_defeated.emit()

@@ -6,9 +6,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/weapon/shotgun.png" id="4_shotgun"]
 [ext_resource type="PackedScene" path="res://scenes/ShotgunMagazine.tscn" id="5_magazine"]
 [ext_resource type="PackedScene" path="res://scenes/medkit.tscn" id="6_medkit"]
+[ext_resource type="PackedScene" path="res://scenes/level_4.tscn" id="7_next"]
 
 [node name="Level3" type="Node2D"]
 script = ExtResource("1_level")
+next_level_scene = ExtResource("7_next")
 
 [node name="Background" type="ColorRect" parent="."]
 z_index = -20

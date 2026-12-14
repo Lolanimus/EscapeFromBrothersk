@@ -1,5 +1,5 @@
 
-extends Node2D
+extends HandBuiltLevel
 ## Level 4 — KP-2 detention block.
 
 @export_file("*.tscn") var next_scene: String = "res://scenes/next_level.tscn"
@@ -26,6 +26,7 @@ var _boss_defeated := false
 
 
 func _ready() -> void:
+	super._ready()
 	_exit_zone.body_entered.connect(_on_exit_body_entered)
 	_exit_zone.body_exited.connect(func(_b): _exit_hint.text = "ВЫХОД")
 
@@ -166,6 +167,7 @@ func _on_exit_body_entered(body: Node) -> void:
 		return
 
 	_leaving = true
+	carry_player_state()
 	get_tree().call_deferred("change_scene_to_file", next_scene)
 
 

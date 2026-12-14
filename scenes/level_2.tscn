@@ -12,7 +12,7 @@
 [ext_resource type="Script" path="res://scripts/level_2_guards.gd" id="10_guards"]
 [ext_resource type="Script" path="res://scripts/level_2_exit.gd" id="11_exit"]
 [ext_resource type="PackedScene" path="res://scenes/medkit.tscn" id="12_medkit"]
-[ext_resource type="Script" path="res://scripts/level_2.gd" id="13_level"]
+[ext_resource type="Script" path="res://scripts/hand_built_level.gd" id="13_level"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_table"]
 size = Vector2(144, 64)
