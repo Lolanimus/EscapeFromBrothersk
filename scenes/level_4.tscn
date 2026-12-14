@@ -1,0 +1,1806 @@
+[gd_scene format=3 uid="uid://cl8jback7hb51"]
+
+[ext_resource type="Script" uid="uid://c7iveq7frowu2" path="res://scripts/level_4.gd" id="1_level"]
+[ext_resource type="PackedScene" uid="uid://c7ejb3rbl7vwu" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="Script" uid="uid://cqhyo1cljy0et" path="res://scripts/weapon_pickup.gd" id="3_pickup"]
+[ext_resource type="Texture2D" uid="uid://xnnw78ocyokk" path="res://assets/sprites/weapon/shotgun.png" id="4_shotgun"]
+[ext_resource type="PackedScene" path="res://scenes/guard_camo.tscn" id="5_camo"]
+[ext_resource type="PackedScene" path="res://scenes/guard_exosuit.tscn" id="6_exo"]
+[ext_resource type="PackedScene" uid="uid://c7llhut3utob2" path="res://scenes/ShotgunMagazine.tscn" id="7_shellmag"]
+[ext_resource type="Texture2D" uid="uid://diw43trw7juwc" path="res://assets/sprites/level4/floor_wood.png" id="8_wood"]
+[ext_resource type="Texture2D" uid="uid://b380oaigi6hib" path="res://assets/sprites/level4/floor_concrete.png" id="9_concrete"]
+[ext_resource type="Texture2D" uid="uid://c717u8uhkkses" path="res://assets/sprites/level4/gate_bars.png" id="10_bars"]
+[ext_resource type="Texture2D" uid="uid://dmx4najjlbxjk" path="res://assets/sprites/level4/light_glow.png" id="11_glow"]
+
+[sub_resource type="RectangleShape2D" id="Rect_2460x70"]
+size = Vector2(2460, 70)
+
+[sub_resource type="RectangleShape2D" id="Rect_2460x30"]
+size = Vector2(2460, 30)
+
+[sub_resource type="RectangleShape2D" id="Rect_30x415"]
+size = Vector2(30, 415)
+
+[sub_resource type="RectangleShape2D" id="Rect_30x345"]
+size = Vector2(30, 345)
+
+[sub_resource type="RectangleShape2D" id="Rect_30x850"]
+size = Vector2(30, 850)
+
+[sub_resource type="RectangleShape2D" id="Rect_405x70"]
+size = Vector2(405, 70)
+
+[sub_resource type="RectangleShape2D" id="Rect_510x70"]
+size = Vector2(510, 70)
+
+[sub_resource type="RectangleShape2D" id="Rect_210x70"]
+size = Vector2(210, 70)
+
+[sub_resource type="RectangleShape2D" id="Rect_705x70"]
+size = Vector2(705, 70)
+
+[sub_resource type="RectangleShape2D" id="Rect_810x70"]
+size = Vector2(810, 70)
+
+[sub_resource type="RectangleShape2D" id="Rect_105x70"]
+size = Vector2(105, 70)
+
+[sub_resource type="RectangleShape2D" id="Rect_30x260"]
+size = Vector2(30, 260)
+
+[sub_resource type="RectangleShape2D" id="Rect_30x230"]
+size = Vector2(30, 230)
+
+[sub_resource type="RectangleShape2D" id="Rect_10x115"]
+size = Vector2(10, 115)
+
+[sub_resource type="CanvasItemMaterial" id="Mat_add"]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id="Rect_30x90"]
+size = Vector2(30, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_50x140"]
+size = Vector2(50, 140)
+
+[node name="Level4" type="Node2D" unique_id=1953412821]
+script = ExtResource("1_level")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1381058393]
+z_index = -20
+offset_left = -400.0
+offset_top = -300.0
+offset_right = 2900.0
+offset_bottom = 1300.0
+mouse_filter = 2
+color = Color(0.02, 0.025, 0.035, 1)
+metadata/_edit_lock_ = true
+
+[node name="Title" type="Label" parent="." unique_id=2138434990]
+offset_left = 110.0
+offset_top = 24.0
+offset_right = 700.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.82, 0.87, 0.96, 1)
+theme_override_font_sizes/font_size = 24
+text = "LEVEL 4 — KP-2 DETENTION BLOCK"
+
+[node name="Map" type="Node2D" parent="." unique_id=579318503]
+
+[node name="Floors" type="Node2D" parent="Map" unique_id=1354885324]
+
+[node name="Concrete" type="Sprite2D" parent="Map/Floors" unique_id=2052246263]
+z_index = -12
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(70, 80)
+texture = ExtResource("9_concrete")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2460, 850)
+
+[node name="Outside" type="Sprite2D" parent="Map/Floors" unique_id=1584568445]
+modulate = Color(0.55, 0.55, 0.6, 1)
+z_index = -12
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(-40, 495)
+texture = ExtResource("9_concrete")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 140, 90)
+
+[node name="CorridorWood" type="Sprite2D" parent="Map/Floors" unique_id=1782350949]
+z_index = -11
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(100, 400)
+texture = ExtResource("8_wood")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2400, 240)
+
+[node name="ShadowTop" type="ColorRect" parent="Map/Floors" unique_id=2063940746]
+z_index = -10
+offset_left = 100.0
+offset_top = 440.0
+offset_right = 2500.0
+offset_bottom = 452.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.28)
+
+[node name="ShadowBottom" type="ColorRect" parent="Map/Floors" unique_id=1338778516]
+z_index = -10
+offset_left = 100.0
+offset_top = 632.0
+offset_right = 2500.0
+offset_bottom = 640.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.22)
+
+[node name="ThresholdTop1" type="ColorRect" parent="Map/Floors" unique_id=1693887034]
+z_index = -9
+offset_left = 505.0
+offset_top = 366.0
+offset_right = 595.0
+offset_bottom = 374.0
+mouse_filter = 2
+color = Color(0.1, 0.1, 0.1, 1)
+
+[node name="ThresholdTop3" type="ColorRect" parent="Map/Floors" unique_id=1144903205]
+z_index = -9
+offset_left = 1105.0
+offset_top = 366.0
+offset_right = 1195.0
+offset_bottom = 374.0
+mouse_filter = 2
+color = Color(0.1, 0.1, 0.1, 1)
+
+[node name="ThresholdTop5" type="ColorRect" parent="Map/Floors" unique_id=1675828269]
+z_index = -9
+offset_left = 1705.0
+offset_top = 366.0
+offset_right = 1795.0
+offset_bottom = 374.0
+mouse_filter = 2
+color = Color(0.1, 0.1, 0.1, 1)
+
+[node name="ThresholdTop6" type="ColorRect" parent="Map/Floors" unique_id=1190762462]
+z_index = -9
+offset_left = 2005.0
+offset_top = 366.0
+offset_right = 2095.0
+offset_bottom = 374.0
+mouse_filter = 2
+color = Color(0.1, 0.1, 0.1, 1)
+
+[node name="ThresholdBot2" type="ColorRect" parent="Map/Floors" unique_id=676025529]
+z_index = -9
+offset_left = 805.0
+offset_top = 636.0
+offset_right = 895.0
+offset_bottom = 644.0
+mouse_filter = 2
+color = Color(0.1, 0.1, 0.1, 1)
+
+[node name="ThresholdBot4" type="ColorRect" parent="Map/Floors" unique_id=2121999631]
+z_index = -9
+offset_left = 1405.0
+offset_top = 636.0
+offset_right = 1495.0
+offset_bottom = 644.0
+mouse_filter = 2
+color = Color(0.1, 0.1, 0.1, 1)
+
+[node name="ThresholdBot7" type="ColorRect" parent="Map/Floors" unique_id=774613169]
+z_index = -9
+offset_left = 2305.0
+offset_top = 636.0
+offset_right = 2395.0
+offset_bottom = 644.0
+mouse_filter = 2
+color = Color(0.1, 0.1, 0.1, 1)
+
+[node name="Walls" type="Node2D" parent="Map" unique_id=1114049926]
+
+[node name="Wall1" type="StaticBody2D" parent="Map/Walls" unique_id=706862769]
+position = Vector2(70, 80)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall1" unique_id=1134552552]
+position = Vector2(1230, 35)
+shape = SubResource("Rect_2460x70")
+
+[node name="FaceWhite" type="ColorRect" parent="Map/Walls/Wall1" unique_id=1266916427]
+offset_top = 30.0
+offset_right = 2460.0
+offset_bottom = 44.0
+mouse_filter = 2
+color = Color(0.84, 0.85, 0.8, 1)
+
+[node name="FaceLine" type="ColorRect" parent="Map/Walls/Wall1" unique_id=459210556]
+offset_top = 44.0
+offset_right = 2460.0
+offset_bottom = 46.0
+mouse_filter = 2
+color = Color(0.07, 0.18, 0.11, 1)
+
+[node name="FaceGreen" type="ColorRect" parent="Map/Walls/Wall1" unique_id=1731978250]
+offset_top = 46.0
+offset_right = 2460.0
+offset_bottom = 68.0
+mouse_filter = 2
+color = Color(0.12, 0.32, 0.2, 1)
+
+[node name="Baseboard" type="ColorRect" parent="Map/Walls/Wall1" unique_id=1638639975]
+offset_top = 68.0
+offset_right = 2460.0
+offset_bottom = 70.0
+mouse_filter = 2
+color = Color(0.22, 0.13, 0.07, 1)
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall1" unique_id=2078759800]
+offset_right = 2460.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall1" unique_id=915487025]
+offset_right = 2460.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall2" type="StaticBody2D" parent="Map/Walls" unique_id=11435717]
+position = Vector2(70, 900)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall2" unique_id=1436315491]
+position = Vector2(1230, 15)
+shape = SubResource("Rect_2460x30")
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall2" unique_id=837598255]
+offset_right = 2460.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall2" unique_id=363367417]
+offset_right = 2460.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall3" type="StaticBody2D" parent="Map/Walls" unique_id=1893057353]
+position = Vector2(70, 80)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall3" unique_id=1154248649]
+position = Vector2(15, 207.5)
+shape = SubResource("Rect_30x415")
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall3" unique_id=2051321599]
+offset_right = 30.0
+offset_bottom = 415.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall3" unique_id=377870881]
+offset_right = 30.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall4" type="StaticBody2D" parent="Map/Walls" unique_id=474731985]
+position = Vector2(70, 585)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall4" unique_id=1052041804]
+position = Vector2(15, 172.5)
+shape = SubResource("Rect_30x345")
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall4" unique_id=1341624102]
+offset_right = 30.0
+offset_bottom = 345.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall4" unique_id=1091531072]
+offset_right = 30.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall5" type="StaticBody2D" parent="Map/Walls" unique_id=674240411]
+position = Vector2(2500, 80)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall5" unique_id=724757188]
+position = Vector2(15, 425)
+shape = SubResource("Rect_30x850")
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall5" unique_id=331091579]
+offset_right = 30.0
+offset_bottom = 850.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall5" unique_id=861585632]
+offset_right = 30.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall6" type="StaticBody2D" parent="Map/Walls" unique_id=242292097]
+position = Vector2(100, 370)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall6" unique_id=30414003]
+position = Vector2(202.5, 35)
+shape = SubResource("Rect_405x70")
+
+[node name="FaceWhite" type="ColorRect" parent="Map/Walls/Wall6" unique_id=2127879389]
+offset_top = 30.0
+offset_right = 405.0
+offset_bottom = 44.0
+mouse_filter = 2
+color = Color(0.84, 0.85, 0.8, 1)
+
+[node name="FaceLine" type="ColorRect" parent="Map/Walls/Wall6" unique_id=399963614]
+offset_top = 44.0
+offset_right = 405.0
+offset_bottom = 46.0
+mouse_filter = 2
+color = Color(0.07, 0.18, 0.11, 1)
+
+[node name="FaceGreen" type="ColorRect" parent="Map/Walls/Wall6" unique_id=491683339]
+offset_top = 46.0
+offset_right = 405.0
+offset_bottom = 68.0
+mouse_filter = 2
+color = Color(0.12, 0.32, 0.2, 1)
+
+[node name="Baseboard" type="ColorRect" parent="Map/Walls/Wall6" unique_id=321387867]
+offset_top = 68.0
+offset_right = 405.0
+offset_bottom = 70.0
+mouse_filter = 2
+color = Color(0.22, 0.13, 0.07, 1)
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall6" unique_id=1275643990]
+offset_right = 405.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall6" unique_id=834668326]
+offset_right = 405.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall7" type="StaticBody2D" parent="Map/Walls" unique_id=350726752]
+position = Vector2(595, 370)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall7" unique_id=524245317]
+position = Vector2(255, 35)
+shape = SubResource("Rect_510x70")
+
+[node name="FaceWhite" type="ColorRect" parent="Map/Walls/Wall7" unique_id=398332460]
+offset_top = 30.0
+offset_right = 510.0
+offset_bottom = 44.0
+mouse_filter = 2
+color = Color(0.84, 0.85, 0.8, 1)
+
+[node name="FaceLine" type="ColorRect" parent="Map/Walls/Wall7" unique_id=400821686]
+offset_top = 44.0
+offset_right = 510.0
+offset_bottom = 46.0
+mouse_filter = 2
+color = Color(0.07, 0.18, 0.11, 1)
+
+[node name="FaceGreen" type="ColorRect" parent="Map/Walls/Wall7" unique_id=1082409117]
+offset_top = 46.0
+offset_right = 510.0
+offset_bottom = 68.0
+mouse_filter = 2
+color = Color(0.12, 0.32, 0.2, 1)
+
+[node name="Baseboard" type="ColorRect" parent="Map/Walls/Wall7" unique_id=1292380837]
+offset_top = 68.0
+offset_right = 510.0
+offset_bottom = 70.0
+mouse_filter = 2
+color = Color(0.22, 0.13, 0.07, 1)
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall7" unique_id=1803691358]
+offset_right = 510.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall7" unique_id=1873641009]
+offset_right = 510.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall8" type="StaticBody2D" parent="Map/Walls" unique_id=1046177512]
+position = Vector2(1195, 370)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall8" unique_id=1125542125]
+position = Vector2(255, 35)
+shape = SubResource("Rect_510x70")
+
+[node name="FaceWhite" type="ColorRect" parent="Map/Walls/Wall8" unique_id=764332327]
+offset_top = 30.0
+offset_right = 510.0
+offset_bottom = 44.0
+mouse_filter = 2
+color = Color(0.84, 0.85, 0.8, 1)
+
+[node name="FaceLine" type="ColorRect" parent="Map/Walls/Wall8" unique_id=1253703003]
+offset_top = 44.0
+offset_right = 510.0
+offset_bottom = 46.0
+mouse_filter = 2
+color = Color(0.07, 0.18, 0.11, 1)
+
+[node name="FaceGreen" type="ColorRect" parent="Map/Walls/Wall8" unique_id=1733848622]
+offset_top = 46.0
+offset_right = 510.0
+offset_bottom = 68.0
+mouse_filter = 2
+color = Color(0.12, 0.32, 0.2, 1)
+
+[node name="Baseboard" type="ColorRect" parent="Map/Walls/Wall8" unique_id=254097499]
+offset_top = 68.0
+offset_right = 510.0
+offset_bottom = 70.0
+mouse_filter = 2
+color = Color(0.22, 0.13, 0.07, 1)
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall8" unique_id=568962193]
+offset_right = 510.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall8" unique_id=183668805]
+offset_right = 510.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall9" type="StaticBody2D" parent="Map/Walls" unique_id=2051091895]
+position = Vector2(1795, 370)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall9" unique_id=1347014418]
+position = Vector2(105, 35)
+shape = SubResource("Rect_210x70")
+
+[node name="FaceWhite" type="ColorRect" parent="Map/Walls/Wall9" unique_id=296541132]
+offset_top = 30.0
+offset_right = 210.0
+offset_bottom = 44.0
+mouse_filter = 2
+color = Color(0.84, 0.85, 0.8, 1)
+
+[node name="FaceLine" type="ColorRect" parent="Map/Walls/Wall9" unique_id=260978337]
+offset_top = 44.0
+offset_right = 210.0
+offset_bottom = 46.0
+mouse_filter = 2
+color = Color(0.07, 0.18, 0.11, 1)
+
+[node name="FaceGreen" type="ColorRect" parent="Map/Walls/Wall9" unique_id=1209644455]
+offset_top = 46.0
+offset_right = 210.0
+offset_bottom = 68.0
+mouse_filter = 2
+color = Color(0.12, 0.32, 0.2, 1)
+
+[node name="Baseboard" type="ColorRect" parent="Map/Walls/Wall9" unique_id=611943862]
+offset_top = 68.0
+offset_right = 210.0
+offset_bottom = 70.0
+mouse_filter = 2
+color = Color(0.22, 0.13, 0.07, 1)
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall9" unique_id=447397051]
+offset_right = 210.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall9" unique_id=578079147]
+offset_right = 210.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall10" type="StaticBody2D" parent="Map/Walls" unique_id=660482691]
+position = Vector2(2095, 370)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall10" unique_id=391601764]
+position = Vector2(202.5, 35)
+shape = SubResource("Rect_405x70")
+
+[node name="FaceWhite" type="ColorRect" parent="Map/Walls/Wall10" unique_id=337540038]
+offset_top = 30.0
+offset_right = 405.0
+offset_bottom = 44.0
+mouse_filter = 2
+color = Color(0.84, 0.85, 0.8, 1)
+
+[node name="FaceLine" type="ColorRect" parent="Map/Walls/Wall10" unique_id=898566387]
+offset_top = 44.0
+offset_right = 405.0
+offset_bottom = 46.0
+mouse_filter = 2
+color = Color(0.07, 0.18, 0.11, 1)
+
+[node name="FaceGreen" type="ColorRect" parent="Map/Walls/Wall10" unique_id=1497767690]
+offset_top = 46.0
+offset_right = 405.0
+offset_bottom = 68.0
+mouse_filter = 2
+color = Color(0.12, 0.32, 0.2, 1)
+
+[node name="Baseboard" type="ColorRect" parent="Map/Walls/Wall10" unique_id=1164634956]
+offset_top = 68.0
+offset_right = 405.0
+offset_bottom = 70.0
+mouse_filter = 2
+color = Color(0.22, 0.13, 0.07, 1)
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall10" unique_id=1918660327]
+offset_right = 405.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall10" unique_id=2067613145]
+offset_right = 405.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall11" type="StaticBody2D" parent="Map/Walls" unique_id=1109395860]
+position = Vector2(100, 640)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall11" unique_id=847853117]
+position = Vector2(352.5, 35)
+shape = SubResource("Rect_705x70")
+
+[node name="FaceWhite" type="ColorRect" parent="Map/Walls/Wall11" unique_id=1408487726]
+offset_top = 30.0
+offset_right = 705.0
+offset_bottom = 44.0
+mouse_filter = 2
+color = Color(0.84, 0.85, 0.8, 1)
+
+[node name="FaceLine" type="ColorRect" parent="Map/Walls/Wall11" unique_id=709362568]
+offset_top = 44.0
+offset_right = 705.0
+offset_bottom = 46.0
+mouse_filter = 2
+color = Color(0.07, 0.18, 0.11, 1)
+
+[node name="FaceGreen" type="ColorRect" parent="Map/Walls/Wall11" unique_id=1184090329]
+offset_top = 46.0
+offset_right = 705.0
+offset_bottom = 68.0
+mouse_filter = 2
+color = Color(0.12, 0.32, 0.2, 1)
+
+[node name="Baseboard" type="ColorRect" parent="Map/Walls/Wall11" unique_id=1412714861]
+offset_top = 68.0
+offset_right = 705.0
+offset_bottom = 70.0
+mouse_filter = 2
+color = Color(0.22, 0.13, 0.07, 1)
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall11" unique_id=277010238]
+offset_right = 705.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall11" unique_id=464381863]
+offset_right = 705.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall12" type="StaticBody2D" parent="Map/Walls" unique_id=1385353894]
+position = Vector2(895, 640)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall12" unique_id=1299116990]
+position = Vector2(255, 35)
+shape = SubResource("Rect_510x70")
+
+[node name="FaceWhite" type="ColorRect" parent="Map/Walls/Wall12" unique_id=1029193113]
+offset_top = 30.0
+offset_right = 510.0
+offset_bottom = 44.0
+mouse_filter = 2
+color = Color(0.84, 0.85, 0.8, 1)
+
+[node name="FaceLine" type="ColorRect" parent="Map/Walls/Wall12" unique_id=1583426057]
+offset_top = 44.0
+offset_right = 510.0
+offset_bottom = 46.0
+mouse_filter = 2
+color = Color(0.07, 0.18, 0.11, 1)
+
+[node name="FaceGreen" type="ColorRect" parent="Map/Walls/Wall12" unique_id=1360714403]
+offset_top = 46.0
+offset_right = 510.0
+offset_bottom = 68.0
+mouse_filter = 2
+color = Color(0.12, 0.32, 0.2, 1)
+
+[node name="Baseboard" type="ColorRect" parent="Map/Walls/Wall12" unique_id=427165267]
+offset_top = 68.0
+offset_right = 510.0
+offset_bottom = 70.0
+mouse_filter = 2
+color = Color(0.22, 0.13, 0.07, 1)
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall12" unique_id=1089892536]
+offset_right = 510.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall12" unique_id=2050224394]
+offset_right = 510.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall13" type="StaticBody2D" parent="Map/Walls" unique_id=619140937]
+position = Vector2(1495, 640)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall13" unique_id=1670344252]
+position = Vector2(405, 35)
+shape = SubResource("Rect_810x70")
+
+[node name="FaceWhite" type="ColorRect" parent="Map/Walls/Wall13" unique_id=861269606]
+offset_top = 30.0
+offset_right = 810.0
+offset_bottom = 44.0
+mouse_filter = 2
+color = Color(0.84, 0.85, 0.8, 1)
+
+[node name="FaceLine" type="ColorRect" parent="Map/Walls/Wall13" unique_id=1738917711]
+offset_top = 44.0
+offset_right = 810.0
+offset_bottom = 46.0
+mouse_filter = 2
+color = Color(0.07, 0.18, 0.11, 1)
+
+[node name="FaceGreen" type="ColorRect" parent="Map/Walls/Wall13" unique_id=999142368]
+offset_top = 46.0
+offset_right = 810.0
+offset_bottom = 68.0
+mouse_filter = 2
+color = Color(0.12, 0.32, 0.2, 1)
+
+[node name="Baseboard" type="ColorRect" parent="Map/Walls/Wall13" unique_id=703533937]
+offset_top = 68.0
+offset_right = 810.0
+offset_bottom = 70.0
+mouse_filter = 2
+color = Color(0.22, 0.13, 0.07, 1)
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall13" unique_id=785386634]
+offset_right = 810.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall13" unique_id=285847449]
+offset_right = 810.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall14" type="StaticBody2D" parent="Map/Walls" unique_id=1636245413]
+position = Vector2(2395, 640)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall14" unique_id=1620910359]
+position = Vector2(52.5, 35)
+shape = SubResource("Rect_105x70")
+
+[node name="FaceWhite" type="ColorRect" parent="Map/Walls/Wall14" unique_id=1768346039]
+offset_top = 30.0
+offset_right = 105.0
+offset_bottom = 44.0
+mouse_filter = 2
+color = Color(0.84, 0.85, 0.8, 1)
+
+[node name="FaceLine" type="ColorRect" parent="Map/Walls/Wall14" unique_id=1486180528]
+offset_top = 44.0
+offset_right = 105.0
+offset_bottom = 46.0
+mouse_filter = 2
+color = Color(0.07, 0.18, 0.11, 1)
+
+[node name="FaceGreen" type="ColorRect" parent="Map/Walls/Wall14" unique_id=176899458]
+offset_top = 46.0
+offset_right = 105.0
+offset_bottom = 68.0
+mouse_filter = 2
+color = Color(0.12, 0.32, 0.2, 1)
+
+[node name="Baseboard" type="ColorRect" parent="Map/Walls/Wall14" unique_id=1260029293]
+offset_top = 68.0
+offset_right = 105.0
+offset_bottom = 70.0
+mouse_filter = 2
+color = Color(0.22, 0.13, 0.07, 1)
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall14" unique_id=1960455224]
+offset_right = 105.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall14" unique_id=1112195501]
+offset_right = 105.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall15" type="StaticBody2D" parent="Map/Walls" unique_id=1501143857]
+position = Vector2(385, 110)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall15" unique_id=721196199]
+position = Vector2(15, 130)
+shape = SubResource("Rect_30x260")
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall15" unique_id=691033150]
+offset_right = 30.0
+offset_bottom = 260.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall15" unique_id=545759741]
+offset_right = 30.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall16" type="StaticBody2D" parent="Map/Walls" unique_id=1592604453]
+position = Vector2(385, 670)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall16" unique_id=1560887521]
+position = Vector2(15, 115)
+shape = SubResource("Rect_30x230")
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall16" unique_id=1679625853]
+offset_right = 30.0
+offset_bottom = 230.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall16" unique_id=1845686208]
+offset_right = 30.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall17" type="StaticBody2D" parent="Map/Walls" unique_id=1504854318]
+position = Vector2(685, 110)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall17" unique_id=1872846964]
+position = Vector2(15, 130)
+shape = SubResource("Rect_30x260")
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall17" unique_id=709258488]
+offset_right = 30.0
+offset_bottom = 260.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall17" unique_id=1200288749]
+offset_right = 30.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall18" type="StaticBody2D" parent="Map/Walls" unique_id=988694248]
+position = Vector2(685, 670)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall18" unique_id=717790557]
+position = Vector2(15, 115)
+shape = SubResource("Rect_30x230")
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall18" unique_id=1693793712]
+offset_right = 30.0
+offset_bottom = 230.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall18" unique_id=295945020]
+offset_right = 30.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall19" type="StaticBody2D" parent="Map/Walls" unique_id=475679553]
+position = Vector2(985, 110)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall19" unique_id=70665534]
+position = Vector2(15, 130)
+shape = SubResource("Rect_30x260")
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall19" unique_id=1698309180]
+offset_right = 30.0
+offset_bottom = 260.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall19" unique_id=329671374]
+offset_right = 30.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall20" type="StaticBody2D" parent="Map/Walls" unique_id=223022911]
+position = Vector2(985, 670)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall20" unique_id=1670715489]
+position = Vector2(15, 115)
+shape = SubResource("Rect_30x230")
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall20" unique_id=1648497206]
+offset_right = 30.0
+offset_bottom = 230.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall20" unique_id=300840384]
+offset_right = 30.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall21" type="StaticBody2D" parent="Map/Walls" unique_id=209387179]
+position = Vector2(1285, 110)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall21" unique_id=1665558338]
+position = Vector2(15, 130)
+shape = SubResource("Rect_30x260")
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall21" unique_id=1493978776]
+offset_right = 30.0
+offset_bottom = 260.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall21" unique_id=2074283205]
+offset_right = 30.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall22" type="StaticBody2D" parent="Map/Walls" unique_id=1170144898]
+position = Vector2(1285, 670)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall22" unique_id=1443783523]
+position = Vector2(15, 115)
+shape = SubResource("Rect_30x230")
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall22" unique_id=945201382]
+offset_right = 30.0
+offset_bottom = 230.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall22" unique_id=1049567116]
+offset_right = 30.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall23" type="StaticBody2D" parent="Map/Walls" unique_id=1914723885]
+position = Vector2(1585, 110)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall23" unique_id=1599901554]
+position = Vector2(15, 130)
+shape = SubResource("Rect_30x260")
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall23" unique_id=541077225]
+offset_right = 30.0
+offset_bottom = 260.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall23" unique_id=793206713]
+offset_right = 30.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall24" type="StaticBody2D" parent="Map/Walls" unique_id=1393711062]
+position = Vector2(1585, 670)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall24" unique_id=1896614962]
+position = Vector2(15, 115)
+shape = SubResource("Rect_30x230")
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall24" unique_id=773340431]
+offset_right = 30.0
+offset_bottom = 230.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall24" unique_id=464586990]
+offset_right = 30.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall25" type="StaticBody2D" parent="Map/Walls" unique_id=1942484803]
+position = Vector2(1885, 110)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall25" unique_id=299242696]
+position = Vector2(15, 130)
+shape = SubResource("Rect_30x260")
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall25" unique_id=576952995]
+offset_right = 30.0
+offset_bottom = 260.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall25" unique_id=849556746]
+offset_right = 30.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall26" type="StaticBody2D" parent="Map/Walls" unique_id=1094904569]
+position = Vector2(1885, 670)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall26" unique_id=1650609898]
+position = Vector2(15, 115)
+shape = SubResource("Rect_30x230")
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall26" unique_id=1206412703]
+offset_right = 30.0
+offset_bottom = 230.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall26" unique_id=1863626891]
+offset_right = 30.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall27" type="StaticBody2D" parent="Map/Walls" unique_id=997916853]
+position = Vector2(2185, 110)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall27" unique_id=1224240263]
+position = Vector2(15, 130)
+shape = SubResource("Rect_30x260")
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall27" unique_id=1127623758]
+offset_right = 30.0
+offset_bottom = 260.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall27" unique_id=1985064489]
+offset_right = 30.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="Wall28" type="StaticBody2D" parent="Map/Walls" unique_id=2111685493]
+position = Vector2(2185, 670)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Walls/Wall28" unique_id=939277380]
+position = Vector2(15, 115)
+shape = SubResource("Rect_30x230")
+
+[node name="Cap" type="ColorRect" parent="Map/Walls/Wall28" unique_id=458105559]
+offset_right = 30.0
+offset_bottom = 230.0
+mouse_filter = 2
+color = Color(0.19, 0.2, 0.19, 1)
+
+[node name="CapEdge" type="ColorRect" parent="Map/Walls/Wall28" unique_id=281996357]
+offset_right = 30.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.33, 0.34, 0.32, 1)
+
+[node name="CellDoors" type="Node2D" parent="Map" unique_id=1159115582]
+
+[node name="TopFrame0" type="ColorRect" parent="Map/CellDoors" unique_id=828640759]
+offset_left = 219.0
+offset_top = 398.0
+offset_right = 281.0
+offset_bottom = 440.0
+mouse_filter = 2
+color = Color(0.05, 0.12, 0.08, 1)
+
+[node name="TopDoor0" type="ColorRect" parent="Map/CellDoors" unique_id=303926027]
+offset_left = 222.0
+offset_top = 400.0
+offset_right = 278.0
+offset_bottom = 440.0
+mouse_filter = 2
+color = Color(0.11, 0.29, 0.18, 1)
+
+[node name="TopHatch0" type="ColorRect" parent="Map/CellDoors" unique_id=1135603541]
+offset_left = 240.0
+offset_top = 414.0
+offset_right = 260.0
+offset_bottom = 421.0
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.03, 1)
+
+[node name="TopHandle0" type="ColorRect" parent="Map/CellDoors" unique_id=486483353]
+offset_left = 268.0
+offset_top = 422.0
+offset_right = 273.0
+offset_bottom = 426.0
+mouse_filter = 2
+color = Color(0.6, 0.6, 0.55, 1)
+
+[node name="BotFrame0" type="ColorRect" parent="Map/CellDoors" unique_id=1992854740]
+offset_left = 219.0
+offset_top = 638.0
+offset_right = 281.0
+offset_bottom = 672.0
+mouse_filter = 2
+color = Color(0.05, 0.12, 0.08, 1)
+
+[node name="BotDoor0" type="ColorRect" parent="Map/CellDoors" unique_id=1058551005]
+offset_left = 222.0
+offset_top = 641.0
+offset_right = 278.0
+offset_bottom = 669.0
+mouse_filter = 2
+color = Color(0.11, 0.29, 0.18, 1)
+
+[node name="BotHatch0" type="ColorRect" parent="Map/CellDoors" unique_id=429185059]
+offset_left = 240.0
+offset_top = 652.0
+offset_right = 260.0
+offset_bottom = 658.0
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.03, 1)
+
+[node name="TopLeaf1" type="ColorRect" parent="Map/CellDoors" unique_id=1561254223]
+offset_left = 505.0
+offset_top = 292.0
+offset_right = 513.0
+offset_bottom = 370.0
+mouse_filter = 2
+color = Color(0.11, 0.29, 0.18, 1)
+
+[node name="BotFrame1" type="ColorRect" parent="Map/CellDoors" unique_id=850149554]
+offset_left = 519.0
+offset_top = 638.0
+offset_right = 581.0
+offset_bottom = 672.0
+mouse_filter = 2
+color = Color(0.05, 0.12, 0.08, 1)
+
+[node name="BotDoor1" type="ColorRect" parent="Map/CellDoors" unique_id=2004704708]
+offset_left = 522.0
+offset_top = 641.0
+offset_right = 578.0
+offset_bottom = 669.0
+mouse_filter = 2
+color = Color(0.11, 0.29, 0.18, 1)
+
+[node name="BotHatch1" type="ColorRect" parent="Map/CellDoors" unique_id=716358084]
+offset_left = 540.0
+offset_top = 652.0
+offset_right = 560.0
+offset_bottom = 658.0
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.03, 1)
+
+[node name="TopFrame2" type="ColorRect" parent="Map/CellDoors" unique_id=1078266282]
+offset_left = 819.0
+offset_top = 398.0
+offset_right = 881.0
+offset_bottom = 440.0
+mouse_filter = 2
+color = Color(0.05, 0.12, 0.08, 1)
+
+[node name="TopDoor2" type="ColorRect" parent="Map/CellDoors" unique_id=24506337]
+offset_left = 822.0
+offset_top = 400.0
+offset_right = 878.0
+offset_bottom = 440.0
+mouse_filter = 2
+color = Color(0.11, 0.29, 0.18, 1)
+
+[node name="TopHatch2" type="ColorRect" parent="Map/CellDoors" unique_id=2088615851]
+offset_left = 840.0
+offset_top = 414.0
+offset_right = 860.0
+offset_bottom = 421.0
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.03, 1)
+
+[node name="TopHandle2" type="ColorRect" parent="Map/CellDoors" unique_id=499459578]
+offset_left = 868.0
+offset_top = 422.0
+offset_right = 873.0
+offset_bottom = 426.0
+mouse_filter = 2
+color = Color(0.6, 0.6, 0.55, 1)
+
+[node name="BotLeaf2" type="ColorRect" parent="Map/CellDoors" unique_id=1042106512]
+offset_left = 805.0
+offset_top = 710.0
+offset_right = 813.0
+offset_bottom = 788.0
+mouse_filter = 2
+color = Color(0.11, 0.29, 0.18, 1)
+
+[node name="TopLeaf3" type="ColorRect" parent="Map/CellDoors" unique_id=802598648]
+offset_left = 1105.0
+offset_top = 292.0
+offset_right = 1113.0
+offset_bottom = 370.0
+mouse_filter = 2
+color = Color(0.11, 0.29, 0.18, 1)
+
+[node name="BotFrame3" type="ColorRect" parent="Map/CellDoors" unique_id=577404991]
+offset_left = 1119.0
+offset_top = 638.0
+offset_right = 1181.0
+offset_bottom = 672.0
+mouse_filter = 2
+color = Color(0.05, 0.12, 0.08, 1)
+
+[node name="BotDoor3" type="ColorRect" parent="Map/CellDoors" unique_id=11034779]
+offset_left = 1122.0
+offset_top = 641.0
+offset_right = 1178.0
+offset_bottom = 669.0
+mouse_filter = 2
+color = Color(0.11, 0.29, 0.18, 1)
+
+[node name="BotHatch3" type="ColorRect" parent="Map/CellDoors" unique_id=431114315]
+offset_left = 1140.0
+offset_top = 652.0
+offset_right = 1160.0
+offset_bottom = 658.0
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.03, 1)
+
+[node name="TopFrame4" type="ColorRect" parent="Map/CellDoors" unique_id=312219437]
+offset_left = 1419.0
+offset_top = 398.0
+offset_right = 1481.0
+offset_bottom = 440.0
+mouse_filter = 2
+color = Color(0.05, 0.12, 0.08, 1)
+
+[node name="TopDoor4" type="ColorRect" parent="Map/CellDoors" unique_id=2113727932]
+offset_left = 1422.0
+offset_top = 400.0
+offset_right = 1478.0
+offset_bottom = 440.0
+mouse_filter = 2
+color = Color(0.11, 0.29, 0.18, 1)
+
+[node name="TopHatch4" type="ColorRect" parent="Map/CellDoors" unique_id=1021735779]
+offset_left = 1440.0
+offset_top = 414.0
+offset_right = 1460.0
+offset_bottom = 421.0
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.03, 1)
+
+[node name="TopHandle4" type="ColorRect" parent="Map/CellDoors" unique_id=930931558]
+offset_left = 1468.0
+offset_top = 422.0
+offset_right = 1473.0
+offset_bottom = 426.0
+mouse_filter = 2
+color = Color(0.6, 0.6, 0.55, 1)
+
+[node name="BotLeaf4" type="ColorRect" parent="Map/CellDoors" unique_id=2117412857]
+offset_left = 1405.0
+offset_top = 710.0
+offset_right = 1413.0
+offset_bottom = 788.0
+mouse_filter = 2
+color = Color(0.11, 0.29, 0.18, 1)
+
+[node name="TopLeaf5" type="ColorRect" parent="Map/CellDoors" unique_id=1415758298]
+offset_left = 1705.0
+offset_top = 292.0
+offset_right = 1713.0
+offset_bottom = 370.0
+mouse_filter = 2
+color = Color(0.11, 0.29, 0.18, 1)
+
+[node name="BotFrame5" type="ColorRect" parent="Map/CellDoors" unique_id=961481504]
+offset_left = 1719.0
+offset_top = 638.0
+offset_right = 1781.0
+offset_bottom = 672.0
+mouse_filter = 2
+color = Color(0.05, 0.12, 0.08, 1)
+
+[node name="BotDoor5" type="ColorRect" parent="Map/CellDoors" unique_id=78796143]
+offset_left = 1722.0
+offset_top = 641.0
+offset_right = 1778.0
+offset_bottom = 669.0
+mouse_filter = 2
+color = Color(0.11, 0.29, 0.18, 1)
+
+[node name="BotHatch5" type="ColorRect" parent="Map/CellDoors" unique_id=488161696]
+offset_left = 1740.0
+offset_top = 652.0
+offset_right = 1760.0
+offset_bottom = 658.0
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.03, 1)
+
+[node name="TopLeaf6" type="ColorRect" parent="Map/CellDoors" unique_id=1425923]
+offset_left = 2005.0
+offset_top = 292.0
+offset_right = 2013.0
+offset_bottom = 370.0
+mouse_filter = 2
+color = Color(0.11, 0.29, 0.18, 1)
+
+[node name="BotFrame6" type="ColorRect" parent="Map/CellDoors" unique_id=2034921422]
+offset_left = 2019.0
+offset_top = 638.0
+offset_right = 2081.0
+offset_bottom = 672.0
+mouse_filter = 2
+color = Color(0.05, 0.12, 0.08, 1)
+
+[node name="BotDoor6" type="ColorRect" parent="Map/CellDoors" unique_id=2113629328]
+offset_left = 2022.0
+offset_top = 641.0
+offset_right = 2078.0
+offset_bottom = 669.0
+mouse_filter = 2
+color = Color(0.11, 0.29, 0.18, 1)
+
+[node name="BotHatch6" type="ColorRect" parent="Map/CellDoors" unique_id=1787065864]
+offset_left = 2040.0
+offset_top = 652.0
+offset_right = 2060.0
+offset_bottom = 658.0
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.03, 1)
+
+[node name="TopFrame7" type="ColorRect" parent="Map/CellDoors" unique_id=1736843270]
+offset_left = 2319.0
+offset_top = 398.0
+offset_right = 2381.0
+offset_bottom = 440.0
+mouse_filter = 2
+color = Color(0.05, 0.12, 0.08, 1)
+
+[node name="TopDoor7" type="ColorRect" parent="Map/CellDoors" unique_id=1672443049]
+offset_left = 2322.0
+offset_top = 400.0
+offset_right = 2378.0
+offset_bottom = 440.0
+mouse_filter = 2
+color = Color(0.11, 0.29, 0.18, 1)
+
+[node name="TopHatch7" type="ColorRect" parent="Map/CellDoors" unique_id=1971609632]
+offset_left = 2340.0
+offset_top = 414.0
+offset_right = 2360.0
+offset_bottom = 421.0
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.03, 1)
+
+[node name="TopHandle7" type="ColorRect" parent="Map/CellDoors" unique_id=332994672]
+offset_left = 2368.0
+offset_top = 422.0
+offset_right = 2373.0
+offset_bottom = 426.0
+mouse_filter = 2
+color = Color(0.6, 0.6, 0.55, 1)
+
+[node name="BotLeaf7" type="ColorRect" parent="Map/CellDoors" unique_id=1913733552]
+offset_left = 2305.0
+offset_top = 710.0
+offset_right = 2313.0
+offset_bottom = 788.0
+mouse_filter = 2
+color = Color(0.11, 0.29, 0.18, 1)
+
+[node name="Gates" type="Node2D" parent="Map" unique_id=2108666622]
+
+[node name="Gate1" type="StaticBody2D" parent="Map/Gates" unique_id=1095020894]
+position = Vector2(1000, 440)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Gates/Gate1" unique_id=1457823798]
+position = Vector2(0, 57.5)
+shape = SubResource("Rect_10x115")
+
+[node name="Bars" type="Sprite2D" parent="Map/Gates/Gate1" unique_id=2137045656]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(-6, 0)
+texture = ExtResource("10_bars")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12, 115)
+
+[node name="PostTop" type="ColorRect" parent="Map/Gates/Gate1" unique_id=1620974934]
+offset_left = -8.0
+offset_top = -4.0
+offset_right = 8.0
+offset_bottom = 6.0
+mouse_filter = 2
+color = Color(0.17, 0.18, 0.19, 1)
+
+[node name="PostMid" type="ColorRect" parent="Map/Gates/Gate1" unique_id=1452010152]
+offset_left = -8.0
+offset_top = 109.0
+offset_right = 8.0
+offset_bottom = 119.0
+mouse_filter = 2
+color = Color(0.17, 0.18, 0.19, 1)
+
+[node name="OpenLeaf" type="Node2D" parent="Map/Gates/Gate1" unique_id=943633015]
+position = Vector2(0, 200)
+rotation = 1.2
+
+[node name="Bars" type="Sprite2D" parent="Map/Gates/Gate1/OpenLeaf" unique_id=1046726048]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(-6, -85)
+texture = ExtResource("10_bars")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12, 85)
+
+[node name="PostBottom" type="ColorRect" parent="Map/Gates/Gate1" unique_id=124760513]
+offset_left = -8.0
+offset_top = 194.0
+offset_right = 8.0
+offset_bottom = 204.0
+mouse_filter = 2
+color = Color(0.17, 0.18, 0.19, 1)
+
+[node name="Gate2" type="StaticBody2D" parent="Map/Gates" unique_id=842207685]
+position = Vector2(1900, 440)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Gates/Gate2" unique_id=1419628451]
+position = Vector2(0, 57.5)
+shape = SubResource("Rect_10x115")
+
+[node name="Bars" type="Sprite2D" parent="Map/Gates/Gate2" unique_id=612467310]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(-6, 0)
+texture = ExtResource("10_bars")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12, 115)
+
+[node name="PostTop" type="ColorRect" parent="Map/Gates/Gate2" unique_id=1537594891]
+offset_left = -8.0
+offset_top = -4.0
+offset_right = 8.0
+offset_bottom = 6.0
+mouse_filter = 2
+color = Color(0.17, 0.18, 0.19, 1)
+
+[node name="PostMid" type="ColorRect" parent="Map/Gates/Gate2" unique_id=274005557]
+offset_left = -8.0
+offset_top = 109.0
+offset_right = 8.0
+offset_bottom = 119.0
+mouse_filter = 2
+color = Color(0.17, 0.18, 0.19, 1)
+
+[node name="OpenLeaf" type="Node2D" parent="Map/Gates/Gate2" unique_id=1142864302]
+position = Vector2(0, 200)
+rotation = 1.2
+
+[node name="Bars" type="Sprite2D" parent="Map/Gates/Gate2/OpenLeaf" unique_id=270751704]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(-6, -85)
+texture = ExtResource("10_bars")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12, 85)
+
+[node name="PostBottom" type="ColorRect" parent="Map/Gates/Gate2" unique_id=1193296352]
+offset_left = -8.0
+offset_top = 194.0
+offset_right = 8.0
+offset_bottom = 204.0
+mouse_filter = 2
+color = Color(0.17, 0.18, 0.19, 1)
+
+[node name="Lights" type="Node2D" parent="Map" unique_id=145517111]
+
+[node name="Corridor0" type="Sprite2D" parent="Map/Lights" unique_id=1710999916]
+modulate = Color(1, 0.93, 0.75, 0.42)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(250, 520)
+scale = Vector2(1.4, 1.1)
+texture = ExtResource("11_glow")
+
+[node name="Corridor1" type="Sprite2D" parent="Map/Lights" unique_id=1692220324]
+modulate = Color(1, 0.93, 0.75, 0.42)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(550, 520)
+scale = Vector2(1.4, 1.1)
+texture = ExtResource("11_glow")
+
+[node name="Corridor2" type="Sprite2D" parent="Map/Lights" unique_id=486214762]
+modulate = Color(1, 0.93, 0.75, 0.42)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(850, 520)
+scale = Vector2(1.4, 1.1)
+texture = ExtResource("11_glow")
+
+[node name="Corridor3" type="Sprite2D" parent="Map/Lights" unique_id=192129243]
+modulate = Color(1, 0.93, 0.75, 0.42)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(1150, 520)
+scale = Vector2(1.4, 1.1)
+texture = ExtResource("11_glow")
+
+[node name="Corridor4" type="Sprite2D" parent="Map/Lights" unique_id=590033397]
+modulate = Color(1, 0.93, 0.75, 0.42)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(1450, 520)
+scale = Vector2(1.4, 1.1)
+texture = ExtResource("11_glow")
+
+[node name="Corridor5" type="Sprite2D" parent="Map/Lights" unique_id=1844631152]
+modulate = Color(1, 0.93, 0.75, 0.42)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(1750, 520)
+scale = Vector2(1.4, 1.1)
+texture = ExtResource("11_glow")
+
+[node name="Corridor6" type="Sprite2D" parent="Map/Lights" unique_id=626826110]
+modulate = Color(1, 0.93, 0.75, 0.42)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(2050, 520)
+scale = Vector2(1.4, 1.1)
+texture = ExtResource("11_glow")
+
+[node name="Corridor7" type="Sprite2D" parent="Map/Lights" unique_id=2044577829]
+modulate = Color(1, 0.93, 0.75, 0.42)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(2350, 520)
+scale = Vector2(1.4, 1.1)
+texture = ExtResource("11_glow")
+
+[node name="CellTop0" type="Sprite2D" parent="Map/Lights" unique_id=2002285664]
+modulate = Color(1, 0.9, 0.7, 0.2)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(250, 240)
+scale = Vector2(1, 0.9)
+texture = ExtResource("11_glow")
+
+[node name="CellBot0" type="Sprite2D" parent="Map/Lights" unique_id=481209642]
+modulate = Color(1, 0.9, 0.7, 0.2)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(250, 790)
+scale = Vector2(1, 0.9)
+texture = ExtResource("11_glow")
+
+[node name="CellTop1" type="Sprite2D" parent="Map/Lights" unique_id=1211433090]
+modulate = Color(1, 0.9, 0.7, 0.2)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(550, 240)
+scale = Vector2(1, 0.9)
+texture = ExtResource("11_glow")
+
+[node name="CellBot1" type="Sprite2D" parent="Map/Lights" unique_id=1114596187]
+modulate = Color(1, 0.9, 0.7, 0.2)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(550, 790)
+scale = Vector2(1, 0.9)
+texture = ExtResource("11_glow")
+
+[node name="CellTop2" type="Sprite2D" parent="Map/Lights" unique_id=294434116]
+modulate = Color(1, 0.9, 0.7, 0.2)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(850, 240)
+scale = Vector2(1, 0.9)
+texture = ExtResource("11_glow")
+
+[node name="CellBot2" type="Sprite2D" parent="Map/Lights" unique_id=678646994]
+modulate = Color(1, 0.9, 0.7, 0.2)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(850, 790)
+scale = Vector2(1, 0.9)
+texture = ExtResource("11_glow")
+
+[node name="CellTop3" type="Sprite2D" parent="Map/Lights" unique_id=599317013]
+modulate = Color(1, 0.9, 0.7, 0.2)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(1150, 240)
+scale = Vector2(1, 0.9)
+texture = ExtResource("11_glow")
+
+[node name="CellBot3" type="Sprite2D" parent="Map/Lights" unique_id=1149272361]
+modulate = Color(1, 0.9, 0.7, 0.2)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(1150, 790)
+scale = Vector2(1, 0.9)
+texture = ExtResource("11_glow")
+
+[node name="CellTop4" type="Sprite2D" parent="Map/Lights" unique_id=1139212427]
+modulate = Color(1, 0.9, 0.7, 0.2)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(1450, 240)
+scale = Vector2(1, 0.9)
+texture = ExtResource("11_glow")
+
+[node name="CellBot4" type="Sprite2D" parent="Map/Lights" unique_id=556679570]
+modulate = Color(1, 0.9, 0.7, 0.2)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(1450, 790)
+scale = Vector2(1, 0.9)
+texture = ExtResource("11_glow")
+
+[node name="CellTop5" type="Sprite2D" parent="Map/Lights" unique_id=1191352844]
+modulate = Color(1, 0.9, 0.7, 0.2)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(1750, 240)
+scale = Vector2(1, 0.9)
+texture = ExtResource("11_glow")
+
+[node name="CellBot5" type="Sprite2D" parent="Map/Lights" unique_id=725532492]
+modulate = Color(1, 0.9, 0.7, 0.2)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(1750, 790)
+scale = Vector2(1, 0.9)
+texture = ExtResource("11_glow")
+
+[node name="CellTop6" type="Sprite2D" parent="Map/Lights" unique_id=1740318641]
+modulate = Color(1, 0.9, 0.7, 0.2)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(2050, 240)
+scale = Vector2(1, 0.9)
+texture = ExtResource("11_glow")
+
+[node name="CellBot6" type="Sprite2D" parent="Map/Lights" unique_id=1069731180]
+modulate = Color(1, 0.9, 0.7, 0.2)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(2050, 790)
+scale = Vector2(1, 0.9)
+texture = ExtResource("11_glow")
+
+[node name="CellTop7" type="Sprite2D" parent="Map/Lights" unique_id=1829750809]
+modulate = Color(1, 0.9, 0.7, 0.2)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(2350, 240)
+scale = Vector2(1, 0.9)
+texture = ExtResource("11_glow")
+
+[node name="CellBot7" type="Sprite2D" parent="Map/Lights" unique_id=1470203966]
+modulate = Color(1, 0.9, 0.7, 0.2)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(2350, 790)
+scale = Vector2(1, 0.9)
+texture = ExtResource("11_glow")
+
+[node name="BlockSign" type="Label" parent="Map" unique_id=1299347224]
+offset_left = 130.0
+offset_top = 372.0
+offset_right = 360.0
+offset_bottom = 398.0
+theme_override_colors/font_color = Color(0.95, 0.88, 0.35, 1)
+theme_override_font_sizes/font_size = 14
+text = "КП-2  ·  ШИЗО / ПКТ"
+
+[node name="EntranceStart" type="Marker2D" parent="." unique_id=249119592]
+position = Vector2(20, 540)
+
+[node name="EntranceEnd" type="Marker2D" parent="." unique_id=2048279440]
+position = Vector2(200, 540)
+
+[node name="EntranceDoor" type="Node2D" parent="." unique_id=1034808277]
+position = Vector2(85, 495)
+
+[node name="FrameTop" type="ColorRect" parent="EntranceDoor" unique_id=541280853]
+offset_left = -19.0
+offset_top = -8.0
+offset_right = 19.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.05, 0.12, 0.08, 1)
+
+[node name="FrameBottom" type="ColorRect" parent="EntranceDoor" unique_id=323018467]
+offset_left = -19.0
+offset_top = 88.0
+offset_right = 19.0
+offset_bottom = 98.0
+mouse_filter = 2
+color = Color(0.05, 0.12, 0.08, 1)
+
+[node name="Leaf" type="Node2D" parent="EntranceDoor" unique_id=382297106]
+z_index = 1
+
+[node name="Slab" type="ColorRect" parent="EntranceDoor/Leaf" unique_id=786693678]
+offset_left = -6.0
+offset_right = 6.0
+offset_bottom = 90.0
+mouse_filter = 2
+color = Color(0.11, 0.29, 0.18, 1)
+
+[node name="Edge" type="ColorRect" parent="EntranceDoor/Leaf" unique_id=2012120959]
+offset_left = 4.0
+offset_right = 6.0
+offset_bottom = 90.0
+mouse_filter = 2
+color = Color(0.05, 0.12, 0.08, 1)
+
+[node name="Hatch" type="ColorRect" parent="EntranceDoor/Leaf" unique_id=196563890]
+offset_left = -3.0
+offset_top = 36.0
+offset_right = 3.0
+offset_bottom = 54.0
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.03, 1)
+
+[node name="Blocker" type="StaticBody2D" parent="EntranceDoor" unique_id=776590036]
+position = Vector2(-15, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntranceDoor/Blocker" unique_id=669832736]
+position = Vector2(15, 45)
+shape = SubResource("Rect_30x90")
+disabled = true
+
+[node name="Sign" type="Label" parent="EntranceDoor" unique_id=1266861325]
+offset_left = -80.0
+offset_top = -34.0
+offset_bottom = -12.0
+theme_override_colors/font_color = Color(0.75, 0.8, 0.7, 1)
+theme_override_font_sizes/font_size = 13
+text = "ВХОД"
+horizontal_alignment = 1
+
+[node name="Lamp" type="Sprite2D" parent="EntranceDoor" unique_id=939719254]
+modulate = Color(1, 0.7, 0.4, 0.35)
+z_index = 5
+material = SubResource("Mat_add")
+position = Vector2(-40, 45)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("11_glow")
+
+[node name="Player" parent="." unique_id=1498012835 instance=ExtResource("2_player")]
+position = Vector2(20, 540)
+
+[node name="ExitFrame" type="ColorRect" parent="." unique_id=1329714086]
+offset_left = 2490.0
+offset_top = 476.0
+offset_right = 2516.0
+offset_bottom = 604.0
+mouse_filter = 2
+color = Color(0.05, 0.12, 0.08, 1)
+
+[node name="ExitDoor" type="ColorRect" parent="." unique_id=1280338358]
+offset_left = 2494.0
+offset_top = 480.0
+offset_right = 2512.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.11, 0.29, 0.18, 1)
+
+[node name="ExitZone" type="Area2D" parent="." unique_id=183082807]
+position = Vector2(2468, 540)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitZone" unique_id=1615858891]
+shape = SubResource("Rect_50x140")
+
+[node name="Hint" type="Label" parent="ExitZone" unique_id=194358306]
+offset_left = -90.0
+offset_top = -100.0
+offset_right = 30.0
+offset_bottom = -76.0
+theme_override_colors/font_color = Color(0.4, 0.95, 0.5, 1)
+theme_override_font_sizes/font_size = 14
+text = "ВЫХОД"
+horizontal_alignment = 1
+
+[node name="Pickups" type="Node2D" parent="." unique_id=1775081038]
+
+[node name="Shotgun" type="Area2D" parent="Pickups" unique_id=148958996 groups=["weapon_pickups"]]
+position = Vector2(550, 240)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("3_pickup")
+weapon_type = &"shotgun"
+
+[node name="Visual" type="Sprite2D" parent="Pickups/Shotgun" unique_id=55258677]
+texture_filter = 1
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("4_shotgun")
+
+[node name="ShotgunMagazine1" parent="Pickups" unique_id=1330970599 instance=ExtResource("7_shellmag")]
+position = Vector2(470, 300)
+
+[node name="ShotgunMagazine2" parent="Pickups" unique_id=1466554216 instance=ExtResource("7_shellmag")]
+position = Vector2(760, 840)
+
+[node name="ShotgunMagazine3" parent="Pickups" unique_id=493585222 instance=ExtResource("7_shellmag")]
+position = Vector2(1750, 240)
+
+[node name="ShotgunMagazine4" parent="Pickups" unique_id=115606554 instance=ExtResource("7_shellmag")]
+position = Vector2(1600, 470)
+
+[node name="ShotgunMagazine5" parent="Pickups" unique_id=123466235 instance=ExtResource("7_shellmag")]
+position = Vector2(2260, 850)
+
+[node name="ShotgunMagazine6" parent="Pickups" unique_id=716619136 instance=ExtResource("7_shellmag")]
+position = Vector2(1150, 820)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=2067999681]
+
+[node name="CamoGuard1" parent="Enemies" unique_id=1828828901 instance=ExtResource("5_camo")]
+position = Vector2(850, 800)
+
+[node name="CamoGuard2" parent="Enemies" unique_id=1969101979 instance=ExtResource("5_camo")]
+position = Vector2(1150, 240)
+
+[node name="CamoGuard3" parent="Enemies" unique_id=1368052456 instance=ExtResource("5_camo")]
+position = Vector2(1220, 500)
+
+[node name="CamoGuard4" parent="Enemies" unique_id=1887705231 instance=ExtResource("5_camo")]
+position = Vector2(1450, 790)
+
+[node name="ExosuitGuard1" parent="Enemies" unique_id=523845637 instance=ExtResource("6_exo")]
+position = Vector2(1720, 580)
+
+[node name="CamoGuard5" parent="Enemies" unique_id=417895157 instance=ExtResource("5_camo")]
+position = Vector2(2050, 240)
+
+[node name="ExosuitGuard2" parent="Enemies" unique_id=1228278232 instance=ExtResource("6_exo")]
+position = Vector2(2150, 520)
+
+[node name="ExosuitGuard3" parent="Enemies" unique_id=905277426 instance=ExtResource("6_exo")]
+position = Vector2(2350, 790)
+
+[node name="CamoGuard6" parent="Enemies" unique_id=216178835 instance=ExtResource("5_camo")]
+position = Vector2(2400, 470)
